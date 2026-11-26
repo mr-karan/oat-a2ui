@@ -125,6 +125,7 @@ export class OtA2UIInspectorElement extends BaseHTMLElement {
 
     const tablist = doc.createElement('div');
     tablist.setAttribute('role', 'tablist');
+    tablist.setAttribute('aria-label', 'Inspector views');
     tablist.className = 'hstack gap-1';
 
     const tabs: Array<{ id: InspectorTab; label: string }> = [
@@ -139,7 +140,6 @@ export class OtA2UIInspectorElement extends BaseHTMLElement {
       btn.type = 'button';
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', String(t.id === this.activeTab));
-      btn.dataset.variant = t.id === this.activeTab ? '' : 'secondary';
       btn.className = 'ot-a2ui-inspector-tab';
       btn.textContent = t.label;
       if (t.id === 'outbound') {
@@ -171,8 +171,6 @@ export class OtA2UIInspectorElement extends BaseHTMLElement {
     for (const [id, btn] of this.tabButtons) {
       const active = id === this.activeTab;
       btn.setAttribute('aria-selected', String(active));
-      if (active) btn.removeAttribute('data-variant');
-      else btn.dataset.variant = 'secondary';
     }
   }
 

@@ -323,6 +323,9 @@ describe('DOM Basic Catalog & Web Components (happy-dom)', () => {
 
     // Initially empty -> invalid and button disabled
     assert.equal(input.getAttribute('aria-invalid'), 'true');
+    assert.ok(errEl.id, 'field error gets an id');
+    assert.equal(input.getAttribute('aria-describedby'), errEl.id);
+    assert.equal(btn.getAttribute('aria-invalid'), null, 'buttons are disabled, not marked invalid');
     assert.equal(errEl.hidden, false);
     assert.equal(errEl.textContent, 'This field is required.');
     assert.equal(btn.disabled, true);
@@ -338,6 +341,7 @@ describe('DOM Basic Catalog & Web Components (happy-dom)', () => {
     input.value = 'ada@oat.ink';
     input.dispatchEvent(new win.Event('input', { bubbles: true }));
     assert.equal(input.getAttribute('aria-invalid'), null);
+    assert.equal(input.getAttribute('aria-describedby'), null);
     assert.equal(errEl.hidden, true);
     assert.equal(btn.disabled, false);
 
@@ -495,5 +499,58 @@ describe('DOM Basic Catalog & Web Components (happy-dom)', () => {
     assert.equal(output.textContent, '90');
 
     handle.dispose();
+  });
+
+  it('re-renders formatString ${/pointer} templates when the referenced data changes', () => {
+    const surfaceEl = win.document.createElement('ot-a2ui-surface');
+    win.document.body.appendChild(surfaceEl);
+    surfaceEl.feed({
+      version: A2UI_VERSION,
+      createSurface: {
+        surfaceId: 'tpl-surf',
+        dataModel: { pct: 100 },
+        components: [
+          {
+            id: 'root',
+            component: 'Text',
+            text: { '@call': 'formatString', args: { value: 'Target: ${/pct}%' } },
+          },
+        ],
+      },
+    });
+    assert.match(surfaceEl.textContent, /Target: 100%/);
+
+    surfaceEl.feed({
+      version: A2UI_VERSION,
+      updateDataModel: { surfaceId: 'tpl-surf', path: '/pct', value: 40 },
+    });
+    assert.match(surfaceEl.textContent, /Target: 40%/);
+  });
+
+  it('closes a Modal after an action button inside it dispatches', async () => {
+    const surfaceEl = win.document.createElement('ot-a2ui-surface');
+    win.document.body.appendChild(surfaceEl);
+    const actions = [];
+    surfaceEl.addEventListener('a2ui-action', (e) => actions.push(e.detail.name));
+    surfaceEl.feed({
+      version: A2UI_VERSION,
+      createSurface: {
+        surfaceId: 'modal-surf',
+        components: [
+          { id: 'root', component: 'Modal', trigger: 'open-btn', content: 'confirm-btn' },
+          { id: 'open-btn', component: 'Button', label: 'Open', action: { event: { name: 'noop_open' } } },
+          { id: 'confirm-btn', component: 'Button', label: 'Confirm', action: { event: { name: 'confirm' } } },
+        ],
+      },
+    });
+
+    const dialog = surfaceEl.querySelector('dialog');
+    surfaceEl.querySelector('button[data-a2ui-id="open-btn"]').click();
+    assert.equal(dialog.open, true);
+
+    dialog.querySelector('button[data-a2ui-id="confirm-btn"]').click();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.deepEqual(actions, ['noop_open', 'confirm']);
+    assert.equal(dialog.open, false);
   });
 });

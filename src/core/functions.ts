@@ -83,6 +83,20 @@ export function extractValidationResult(
   return fallbackMessage && !valid ? { valid, message: fallbackMessage } : { valid };
 }
 
+/** Data paths read by `${/pointer}` or `{key}` placeholders (same syntax as formatString). */
+function collectTemplatePaths(
+  template: string,
+  args: Record<string, unknown>,
+  scope: EvalScope | undefined,
+  out: Set<string>,
+): void {
+  for (const match of template.matchAll(/\$\{([^}]+)\}|\{([^}]+)\}/g)) {
+    const key = (match[1] ?? match[2]!).trim();
+    if (key === '@index' || (!key.startsWith('/') && key in args)) continue;
+    out.add(resolvePointerPath(key, scope));
+  }
+}
+
 /**
  * Collect all JSON Pointer paths referenced inside a Dynamic* value or nested args.
  */
@@ -99,7 +113,8 @@ export function collectBindingPaths(
   if (isFunctionCall(value)) {
     if (value.args) {
       for (const argVal of Object.values(value.args)) {
-        collectBindingPaths(argVal, scope, out);
+        if (typeof argVal === 'string') collectTemplatePaths(argVal, value.args, scope, out);
+        else collectBindingPaths(argVal, scope, out);
       }
     }
     return out;

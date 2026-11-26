@@ -323,9 +323,12 @@ const renderTabs: DomComponentRenderer = (node, ctx) => {
     if (!target) return;
     const idx = buttons.indexOf(target);
     if (idx < 0 || buttons.length === 0) return;
+    // Oat's <ot-tabs> already handles arrow keys; handling them again would skip a tab.
+    const oatTabs = tabsEl.ownerDocument.defaultView?.customElements?.get('ot-tabs');
+    const arrowsHandledByOat = oatTabs !== undefined && tabsEl instanceof oatTabs;
     let next = -1;
-    if (e.key === 'ArrowRight') next = (idx + 1) % buttons.length;
-    else if (e.key === 'ArrowLeft') next = (idx - 1 + buttons.length) % buttons.length;
+    if (e.key === 'ArrowRight' && !arrowsHandledByOat) next = (idx + 1) % buttons.length;
+    else if (e.key === 'ArrowLeft' && !arrowsHandledByOat) next = (idx - 1 + buttons.length) % buttons.length;
     else if (e.key === 'Home') next = 0;
     else if (e.key === 'End') next = buttons.length - 1;
     if (next >= 0) {
@@ -446,8 +449,13 @@ const renderButton: DomComponentRenderer = (node, ctx) => {
 
   const syncDisabled = () => {
     btn.disabled = isDisabledProp || isLoadingProp || !checksValid || inFlight;
-    if (isLoadingProp || inFlight) btn.setAttribute('aria-busy', 'true');
-    else btn.removeAttribute('aria-busy');
+    if (isLoadingProp || inFlight) {
+      btn.setAttribute('aria-busy', 'true');
+      btn.dataset.spinner = 'small';
+    } else {
+      btn.removeAttribute('aria-busy');
+      delete btn.dataset.spinner;
+    }
   };
 
   if (node.disabled !== undefined) {
@@ -503,6 +511,9 @@ const renderButton: DomComponentRenderer = (node, ctx) => {
     syncDisabled();
     try {
       await ctx.executeAction(node.id, action);
+      // An action button inside a Modal confirms it, so dismiss the dialog.
+      const dialog = btn.closest('dialog');
+      if (dialog?.open) dialog.close();
     } finally {
       inFlight = false;
       syncDisabled();
@@ -638,6 +649,7 @@ const renderChoicePicker: DomComponentRenderer = (node, ctx) => {
     filterInput = ctx.doc.createElement('input');
     filterInput.type = 'search';
     filterInput.placeholder = 'Filter options…';
+    filterInput.setAttribute('aria-label', 'Filter options');
     fieldset.appendChild(filterInput);
   }
 

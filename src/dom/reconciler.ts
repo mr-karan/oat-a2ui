@@ -57,11 +57,14 @@ class DisposerGroup {
   }
 }
 
+let errorIdSeq = 0;
+
 function createSkeletonPlaceholder(doc: Document, componentId: string): HTMLElement {
   const el = doc.createElement('div');
-  el.className = 'skeleton ot-a2ui-placeholder';
+  el.className = 'skeleton line ot-a2ui-placeholder';
+  el.setAttribute('role', 'status');
+  el.setAttribute('aria-label', 'Loading component');
   el.dataset.a2uiPending = componentId;
-  el.setAttribute('aria-busy', 'true');
   return el;
 }
 
@@ -263,6 +266,28 @@ function createRenderContext(
       return () => ({ valid: true });
     }
 
+    // aria-invalid is not a valid state for buttons; they only get disabled.
+    const marksInvalid = inputEl.tagName !== 'BUTTON';
+    if (!errorEl.id) errorEl.id = `ot-a2ui-err-${++errorIdSeq}`;
+
+    const show = (message: string | undefined): void => {
+      if (message === undefined) {
+        if (marksInvalid) {
+          inputEl.removeAttribute('aria-invalid');
+          inputEl.removeAttribute('aria-describedby');
+        }
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+        return;
+      }
+      if (marksInvalid) {
+        inputEl.setAttribute('aria-invalid', 'true');
+        inputEl.setAttribute('aria-describedby', errorEl.id);
+      }
+      errorEl.hidden = false;
+      errorEl.textContent = message;
+    };
+
     const run = (): ValidationResult => {
       try {
         const res = host.functions.evaluateChecks(
@@ -271,21 +296,11 @@ function createRenderContext(
           fnCtx,
           surface.catalogId,
         );
-        if (res.valid) {
-          inputEl.removeAttribute('aria-invalid');
-          errorEl.hidden = true;
-          errorEl.textContent = '';
-        } else {
-          inputEl.setAttribute('aria-invalid', 'true');
-          errorEl.hidden = false;
-          errorEl.textContent = res.message ?? 'Invalid value.';
-        }
+        show(res.valid ? undefined : (res.message ?? 'Invalid value.'));
         return res;
       } catch (err) {
         const msg = (err as Error).message;
-        inputEl.setAttribute('aria-invalid', 'true');
-        errorEl.hidden = false;
-        errorEl.textContent = msg;
+        show(msg);
         return { valid: false, message: msg };
       }
     };

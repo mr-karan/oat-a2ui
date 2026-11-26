@@ -505,6 +505,7 @@ const renderDropdown: DomComponentRenderer = (node, ctx) => {
   for (const item of items) {
     const itemBtn = ctx.doc.createElement('button');
     itemBtn.type = 'button';
+    itemBtn.className = 'ghost';
     itemBtn.setAttribute('role', 'menuitem');
 
     ctx.bindDynamic<string>(item.label, (val) => {
@@ -549,7 +550,7 @@ const renderSkeleton: DomComponentRenderer = (node, ctx) => {
     const el = ctx.doc.createElement('div');
     el.className = typeof node.height === 'string' ? 'skeleton' : 'skeleton line';
     el.setAttribute('role', 'status');
-    el.setAttribute('aria-busy', 'true');
+    el.setAttribute('aria-label', 'Loading');
     if (typeof node.width === 'string' && node.width.length > 0) {
       el.style.width = node.width;
     }
