@@ -5,6 +5,7 @@ import {
 } from './assets/oat-a2ui.min.js';
 import {
   SCENARIOS,
+  buildAgentReply,
   COMPONENT_CATEGORIES,
   COMPONENT_DOCS,
   START_SNIPPETS,
@@ -19,6 +20,8 @@ const editorErr = document.getElementById('editor-error');
 const surfaceIdBadge = document.getElementById('active-surface-id');
 const streamBadge = document.getElementById('stream-badge');
 const patchBtn = document.getElementById('btn-patch-demo');
+const promptBar = document.getElementById('studio-prompt-bar');
+const promptTextEl = document.getElementById('active-prompt-text');
 const studioActionCount = document.getElementById('studio-action-count');
 const editorControls = document.getElementById('editor-controls');
 const panelEditor = document.getElementById('studio-panel-editor');
@@ -68,11 +71,16 @@ function freshHost() {
       studioActionTotal++;
       if (studioActionCount) studioActionCount.textContent = String(studioActionTotal);
       if ('action' in msg) {
-        notifyToast(
-          `Emitted "${msg.action.name}" (${JSON.stringify(msg.action.context)})`,
-          'A2UI Action -> Agent',
-          'success',
-        );
+        const reply = buildAgentReply(msg.action);
+        if (reply) {
+          void streamAgentReply(host, reply);
+        } else {
+          notifyToast(
+            `Emitted "${msg.action.name}" (${JSON.stringify(msg.action.context)})`,
+            'A2UI Action -> Agent',
+            'success',
+          );
+        }
       } else if ('error' in msg) {
         notifyToast(msg.error.message, `A2UI ${msg.error.code}`, 'danger');
       }
@@ -82,6 +90,24 @@ function freshHost() {
   inspectorEl.clearLogs();
   inspectorEl.attach(host);
   return host;
+}
+
+async function streamAgentReply(host, replyMessages) {
+  const stepMs = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
+  streamBadge.textContent = 'agent replying…';
+  streamBadge.dataset.variant = 'warning';
+  for (const frame of replyMessages) {
+    if (stepMs > 0) await new Promise((r) => setTimeout(r, stepMs));
+    if (surfaceEl.host !== host) return;
+    host.processMessage(frame);
+    const formatted = JSON.stringify(frame, null, 2);
+    editorEl.value = editorEl.value ? `${editorEl.value}\n\n${formatted}` : formatted;
+    editorEl.scrollTop = editorEl.scrollHeight;
+  }
+  if (surfaceEl.host === host) {
+    streamBadge.textContent = 'live';
+    streamBadge.dataset.variant = 'success';
+  }
 }
 
 function serializeMessages(messages) {
@@ -128,7 +154,7 @@ function parseEditorInput(text) {
   }
 }
 
-function loadScenario(key, { replay = false } = {}) {
+function loadScenario(key) {
   if (streamAbort) {
     streamAbort.abort();
     streamAbort = null;
@@ -139,21 +165,16 @@ function loadScenario(key, { replay = false } = {}) {
   const spec = SCENARIOS[key];
   surfaceIdBadge.textContent = spec.surfaceId;
   patchBtn.hidden = key !== 'flight';
-  editorEl.value = serializeMessages(spec.messages);
+  promptBar.hidden = !spec.prompt;
+  if (spec.prompt) promptTextEl.textContent = `“${spec.prompt}”`;
   editorErr.hidden = true;
 
   document.querySelectorAll('#scenario-buttons [data-scenario]').forEach((btn) => {
     btn.setAttribute('aria-selected', String(btn.dataset.scenario === key));
   });
 
-  if (replay || key === 'shipping') {
-    void replayMessages(spec.messages);
-  } else {
-    const host = freshHost();
-    host.processMessages(spec.messages);
-    streamBadge.textContent = 'live';
-    streamBadge.dataset.variant = 'success';
-  }
+  // Stream every example progressively so visitors watch A2UI chunks arrive live.
+  void replayMessages(spec.messages);
 }
 
 function loadCustomPayloadInPlayground(payload, { navigate = true } = {}) {
@@ -169,6 +190,7 @@ function loadCustomPayloadInPlayground(payload, { navigate = true } = {}) {
   });
   surfaceIdBadge.textContent = sid;
   patchBtn.hidden = true;
+  promptBar.hidden = true;
   editorEl.value = JSON.stringify(cloned, null, 2);
   editorErr.hidden = true;
   const host = freshHost();
@@ -188,6 +210,8 @@ async function replayMessages(messages) {
   streamAbort = ctrl;
 
   const host = freshHost();
+  const stepMs = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 280;
+  editorEl.value = '';
   streamBadge.textContent = `streaming 0/${messages.length}`;
   streamBadge.dataset.variant = 'warning';
 
@@ -199,9 +223,15 @@ async function replayMessages(messages) {
           controller.close();
           return;
         }
+        const frame = messages[i];
         streamBadge.textContent = `streaming ${i + 1}/${messages.length}`;
-        controller.enqueue(enc.encode(JSON.stringify(messages[i]) + '\n'));
-        await new Promise((r) => setTimeout(r, 650));
+        const formatted = JSON.stringify(frame, null, 2);
+        editorEl.value = editorEl.value ? `${editorEl.value}\n\n${formatted}` : formatted;
+        editorEl.scrollTop = editorEl.scrollHeight;
+        controller.enqueue(enc.encode(JSON.stringify(frame) + '\n'));
+        if (stepMs > 0 && i < messages.length - 1) {
+          await new Promise((r) => setTimeout(r, stepMs));
+        }
       }
       controller.close();
     },
@@ -209,7 +239,7 @@ async function replayMessages(messages) {
 
   await host.consumeStream(stream);
   if (!ctrl.signal.aborted) {
-    streamBadge.textContent = 'complete';
+    streamBadge.textContent = 'live';
     streamBadge.dataset.variant = 'success';
   }
 }

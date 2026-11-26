@@ -5,26 +5,23 @@
 export const SCENARIOS = {
   coffee: {
     surfaceId: 'coffee-order',
+    prompt: 'Order my usual iced oat latte and a warmed croissant at Blue Bottle',
     messages: [
       {
         version: '1.0',
         createSurface: {
           surfaceId: 'coffee-order',
           sendDataModel: true,
-          dataModel: {
-            storeName: 'Blue Bottle Coffee · Ferry Building',
-            pickupTime: 'Ready in 8 min',
-            milk: ['oat'],
-            shots: 2,
-            cupName: 'Karan',
-            total: 12.75,
-            items: [
-              { id: '1', name: 'Iced Oat Latte', detail: '12 oz · Double espresso', price: 6.5 },
-              { id: '2', name: 'Cardamom Croissant', detail: 'Warmed', price: 6.25 },
-            ],
-          },
           components: [
-            { id: 'root', component: 'Column', children: ['hdr', 'items', 'div', 'milk-pick', 'shots', 'name', 'footer'] },
+            { id: 'root', component: 'Column', children: ['hdr', 'items', 'div', 'controls', 'footer'] },
+          ],
+        },
+      },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId: 'coffee-order',
+          components: [
             { id: 'hdr', component: 'Row', justify: 'spaceBetween', align: 'center', children: ['store-row', 'eta'] },
             { id: 'store-row', component: 'Row', align: 'center', children: ['ic', 'store'] },
             { id: 'ic', component: 'Icon', name: 'coffee' },
@@ -42,6 +39,15 @@ export const SCENARIOS = {
               text: { '@call': 'formatCurrency', args: { value: { '@path': 'price' }, currency: 'USD' } },
             },
             { id: 'div', component: 'Divider' },
+          ],
+        },
+      },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId: 'coffee-order',
+          components: [
+            { id: 'controls', component: 'Column', children: ['milk-pick', 'shots', 'name'] },
             {
               id: 'milk-pick',
               component: 'ChoicePicker',
@@ -94,35 +100,63 @@ export const SCENARIOS = {
           ],
         },
       },
+      {
+        version: '1.0',
+        updateDataModel: {
+          surfaceId: 'coffee-order',
+          path: '/',
+          value: {
+            storeName: 'Blue Bottle Coffee · Ferry Building',
+            pickupTime: 'Ready in 8 min',
+            milk: ['oat'],
+            shots: 2,
+            cupName: 'Karan',
+            total: 12.75,
+            items: [
+              { id: '1', name: 'Iced Oat Latte', detail: '12 oz · Double espresso', price: 6.5 },
+              { id: '2', name: 'Cardamom Croissant', detail: 'Warmed', price: 6.25 },
+            ],
+          },
+        },
+      },
     ],
   },
 
   dinner: {
     surfaceId: 'dinner-reservation',
+    prompt: 'Dinner for four tonight, one vegetarian, somewhere great in SF',
     messages: [
       {
         version: '1.0',
         createSurface: {
           surfaceId: 'dinner-reservation',
           sendDataModel: true,
-          dataModel: {
-            restaurant: 'Nopa · San Francisco',
-            summary: 'Wood-fired Californian · $$ · 4.8 ★',
-            guests: 4,
-            date: '2026-12-08',
-            dietary: ['vegetarian'],
-            guestName: 'Karan Sharma',
-            email: 'karan@example.com',
-          },
           components: [
-            { id: 'root', component: 'Column', children: ['hdr', 'sub', 'div', 'guests', 'diet', 'row-form', 'actions'] },
+            { id: 'root', component: 'Column', children: ['hdr', 'sub', 'div', 'form-body', 'actions'] },
+          ],
+        },
+      },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId: 'dinner-reservation',
+          components: [
             { id: 'hdr', component: 'Row', justify: 'spaceBetween', align: 'center', children: ['title-row', 'open-badge'] },
             { id: 'title-row', component: 'Row', align: 'center', children: ['rest-ic', 'rest-name'] },
             { id: 'rest-ic', component: 'Icon', name: 'restaurant' },
             { id: 'rest-name', component: 'Text', variant: 'h4', text: { '@path': '/restaurant' } },
-            { id: 'open-badge', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'success', text: '7:30 PM available' },
+            { id: 'open-badge', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'success', text: { '@path': '/slot' } },
             { id: 'sub', component: 'Text', variant: 'caption', text: { '@path': '/summary' } },
             { id: 'div', component: 'Divider' },
+          ],
+        },
+      },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId: 'dinner-reservation',
+          components: [
+            { id: 'form-body', component: 'Column', children: ['guests', 'diet', 'row-form'] },
             { id: 'guests', component: 'Slider', label: 'Party size', min: 1, max: 8, steps: 7, value: { '@path': '/guests' } },
             {
               id: 'diet',
@@ -201,28 +235,43 @@ export const SCENARIOS = {
           ],
         },
       },
+      {
+        version: '1.0',
+        updateDataModel: {
+          surfaceId: 'dinner-reservation',
+          path: '/',
+          value: {
+            restaurant: 'Nopa · San Francisco',
+            slot: '7:30 PM available',
+            summary: 'Wood-fired Californian · $$ · 4.8 ★',
+            guests: 4,
+            date: '2026-12-08',
+            dietary: ['vegetarian'],
+            email: 'karan@example.com',
+          },
+        },
+      },
     ],
   },
 
   flight: {
     surfaceId: 'flight-status',
+    prompt: 'Check my ANA flight to Tokyo and save window seat 14A',
     messages: [
       {
         version: '1.0',
         createSurface: {
           surfaceId: 'flight-status',
-          dataModel: {
-            flightNumber: 'NH 7 · ANA',
-            route: 'SFO → NRT',
-            date: '2026-12-08',
-            gate: 'G92',
-            status: 'On Time',
-            seatNote: 'Window seat 14A',
-            boarding: '11:25 AM · Group 2',
-            baggage: '2 checked bags included (23 kg each)',
-          },
           components: [
             { id: 'root', component: 'Column', children: ['hdr', 'route-row', 'tabs', 'note', 'checkin-btn'] },
+          ],
+        },
+      },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId: 'flight-status',
+          components: [
             { id: 'hdr', component: 'Row', justify: 'spaceBetween', align: 'center', children: ['flt-left', 'status-badge'] },
             { id: 'flt-left', component: 'Row', align: 'center', children: ['flt-ic', 'flt-num'] },
             { id: 'flt-ic', component: 'Icon', name: 'flight' },
@@ -233,6 +282,14 @@ export const SCENARIOS = {
             { id: 'route-txt', component: 'Text', text: { '@call': 'formatString', args: { value: '**${/route}**' } } },
             { id: 'gate-txt', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'secondary', text: { '@call': 'formatString', args: { value: 'Gate ${/gate}' } } },
             { id: 'date-txt', component: 'Text', variant: 'caption', text: { '@call': 'formatDate', args: { value: { '@path': '/date' }, format: 'medium' } } },
+          ],
+        },
+      },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId: 'flight-status',
+          components: [
             {
               id: 'tabs',
               component: 'Tabs',
@@ -269,11 +326,29 @@ export const SCENARIOS = {
           ],
         },
       },
+      {
+        version: '1.0',
+        updateDataModel: {
+          surfaceId: 'flight-status',
+          path: '/',
+          value: {
+            flightNumber: 'NH 7 · ANA',
+            route: 'SFO → NRT',
+            date: '2026-12-08',
+            gate: 'G92',
+            status: 'On Time',
+            seatNote: 'Window seat 14A',
+            boarding: '11:25 AM · Group 2',
+            baggage: '2 checked bags included (23 kg each)',
+          },
+        },
+      },
     ],
   },
 
   shipping: {
     surfaceId: 'package-tracker',
+    prompt: 'Where is my package #7731? Have them leave it at the front door',
     messages: [
       {
         version: '1.0',
@@ -359,6 +434,169 @@ export const SCENARIOS = {
     ],
   },
 };
+
+/**
+ * Simulated agent streaming replies when the user clicks a CTA in the Playground.
+ * Demonstrates the full bidirectional loop: User Action -> Agent streams updates + oat:toast.
+ */
+export function buildAgentReply(action) {
+  const { name, surfaceId, context } = action;
+  if (name === 'place_coffee_order') {
+    const cup = context.cupName || 'Guest';
+    const milk = Array.isArray(context.milk) ? context.milk[0] : context.milk || 'oat';
+    return [
+      {
+        version: '1.0',
+        updateDataModel: { surfaceId, path: '/pickupTime', value: 'Order #482 · Preparing' },
+      },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId,
+          components: [
+            { id: 'root', component: 'Column', children: ['hdr', 'confirm-alert', 'items', 'div', 'footer'] },
+            {
+              id: 'confirm-alert',
+              '@catalogId': 'oat.ink:extended',
+              component: 'Alert',
+              variant: 'success',
+              title: `Order #482 sent for ${cup}`,
+              message: `${context.shots ?? 2} shots with ${milk} milk. Pickup at Ferry Building counter in 8 minutes.`,
+            },
+            {
+              id: 'order-btn',
+              component: 'Button',
+              variant: 'secondary',
+              label: 'Order Placed',
+              icon: 'check',
+              disabled: true,
+              action: {},
+            },
+          ],
+        },
+      },
+      {
+        version: '1.0',
+        callRendererFunction: {
+          surfaceId,
+          functionCallId: `reply-${Date.now()}`,
+          callFunction: {
+            '@call': 'oat:toast',
+            args: { title: 'Agent confirmed', message: `Order #482 placed for ${cup}`, variant: 'success' },
+          },
+        },
+      },
+    ];
+  }
+
+  if (name === 'confirm_reservation') {
+    return [
+      {
+        version: '1.0',
+        updateDataModel: { surfaceId, path: '/slot', value: 'Confirmed · 7:30 PM' },
+      },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId,
+          components: [
+            { id: 'root', component: 'Column', children: ['hdr', 'sub', 'booked-alert', 'div', 'actions'] },
+            {
+              id: 'booked-alert',
+              '@catalogId': 'oat.ink:extended',
+              component: 'Alert',
+              variant: 'success',
+              title: `Table for ${context.guests ?? 4} confirmed`,
+              message: `Booked for ${context.date ?? 'tonight'} at 7:30 PM. Confirmation emailed to ${context.email ?? 'you'}.`,
+            },
+          ],
+        },
+      },
+      {
+        version: '1.0',
+        callRendererFunction: {
+          surfaceId,
+          functionCallId: `reply-${Date.now()}`,
+          callFunction: {
+            '@call': 'oat:toast',
+            args: { title: 'Reservation confirmed', message: `Nopa · Table for ${context.guests ?? 4}`, variant: 'success' },
+          },
+        },
+      },
+    ];
+  }
+
+  if (name === 'flight_checkin') {
+    return [
+      {
+        version: '1.0',
+        updateDataModel: { surfaceId, path: '/status', value: 'Checked In' },
+      },
+      {
+        version: '1.0',
+        updateDataModel: {
+          surfaceId,
+          path: '/boarding',
+          value: `Boarding pass issued · ${context.seatNote || '14A'} · Group 2`,
+        },
+      },
+      {
+        version: '1.0',
+        callRendererFunction: {
+          surfaceId,
+          functionCallId: `reply-${Date.now()}`,
+          callFunction: {
+            '@call': 'oat:toast',
+            args: { title: 'Checked in', message: `Boarding pass saved (${context.seatNote || '14A'})`, variant: 'success' },
+          },
+        },
+      },
+    ];
+  }
+
+  if (name === 'delivery_instruction') {
+    return [
+      {
+        version: '1.0',
+        updateDataModel: { surfaceId, path: '/eta', value: 'Front door requested' },
+      },
+      {
+        version: '1.0',
+        updateComponents: {
+          surfaceId,
+          components: [
+            {
+              id: 'layout',
+              component: 'Column',
+              children: ['hdr', 'tracking', 'instr-alert', 'prog', 'steps'],
+            },
+            {
+              id: 'instr-alert',
+              '@catalogId': 'oat.ink:extended',
+              component: 'Alert',
+              variant: 'success',
+              title: 'Delivery note saved',
+              message: 'Driver notified: Leave package #7731 at the front door.',
+            },
+          ],
+        },
+      },
+      {
+        version: '1.0',
+        callRendererFunction: {
+          surfaceId,
+          functionCallId: `reply-${Date.now()}`,
+          callFunction: {
+            '@call': 'oat:toast',
+            args: { title: 'Note saved', message: 'Driver will leave package at front door', variant: 'success' },
+          },
+        },
+      },
+    ];
+  }
+
+  return null;
+}
 
 export const COMPONENT_CATEGORIES = [
   'Layout',

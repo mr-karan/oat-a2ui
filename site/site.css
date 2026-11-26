@@ -192,6 +192,29 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-small);
 }
 
+.studio-prompt-bar {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--faint);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-8);
+}
+
+.prompt-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.prompt-text {
+  color: var(--foreground);
+}
+
 .studio-canvas {
   padding: var(--space-5);
   flex: 1;
