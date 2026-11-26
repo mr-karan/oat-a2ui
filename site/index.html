@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>oat-a2ui — Zero-dependency A2UI v1.0 renderer for Oat UI</title>
+  <meta name="description" content="Ultra-lightweight, zero-dependency Light-DOM renderer for the A2UI v1.0 generative UI specification, built natively for Oat UI (oat.ink)." />
+  <link rel="stylesheet" href="./assets/oat.min.css" />
+  <link rel="stylesheet" href="./assets/oat-a2ui.min.css" />
+  <link rel="stylesheet" href="./site.css" />
+  <script src="./assets/oat.min.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-nav">
+      <a href="#playground" class="brand unstyled" data-nav="playground">
+        <strong>oat-a2ui</strong>
+        <span class="badge outline">A2UI v1.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#playground" data-nav="playground" aria-current="page">Playground</a>
+        <a href="#components" data-nav="components">Components</a>
+        <a href="#start" data-nav="start">Get started</a>
+        <a href="./catalog.json" target="_blank" rel="noopener">catalog.json ↗</a>
+      </nav>
+
+      <div class="hstack gap-2">
+        <button id="theme-toggle" type="button" class="outline" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          ◐ Theme
+        </button>
+        <a href="https://github.com/mr-karan/oat-a2ui" target="_blank" rel="noopener" class="button" data-variant="secondary">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container site-main">
+    <!-- ==================== VIEW 1: PLAYGROUND ==================== -->
+    <section id="view-playground" class="site-view">
+      <div class="hero">
+        <p class="hero-eyebrow">
+          <span class="badge">Zero runtime dependencies</span>
+          <span class="badge" data-variant="secondary">Light DOM</span>
+          <span class="badge" data-variant="success">A2UI v1.0 + v0.9 compat</span>
+        </p>
+        <h1>Generative UI for Oat.<br />Zero bloat.</h1>
+        <p class="hero-lead text-light">
+          Stream declarative <a href="https://a2ui.org" target="_blank" rel="noopener">A2UI v1.0</a> JSON from any AI agent directly into native, accessible
+          <a href="https://oat.ink" target="_blank" rel="noopener">Oat UI</a> semantic HTML — no React, no virtual DOM, no Shadow DOM styling walls, and automatic dark mode.
+        </p>
+        <div class="hstack gap-2 hero-cta">
+          <a href="#start" class="button" data-nav="start">Get started</a>
+          <a href="#components" class="button outline" data-nav="components">Browse 28 components</a>
+          <a href="./catalog.json" target="_blank" rel="noopener" class="button ghost">Inspect catalog.json ↗</a>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <article class="card stat-tile">
+          <small class="text-light">All-in Bundle</small>
+          <strong id="bundle-stat">23 KB gz</strong>
+          <small class="text-light">Core + DOM + 28 widgets + DevTools</small>
+        </article>
+        <article class="card stat-tile">
+          <small class="text-light">Runtime Deps</small>
+          <strong>0</strong>
+          <small class="text-light">Pure ES2022 + Web Components</small>
+        </article>
+        <article class="card stat-tile">
+          <small class="text-light">Component Catalogs</small>
+          <strong>18 + 10</strong>
+          <small class="text-light">A2UI Basic + oat.ink:extended</small>
+        </article>
+        <article class="card stat-tile">
+          <small class="text-light">Security Model</small>
+          <strong>Allowlist</strong>
+          <small class="text-light">Zero innerHTML · Zero eval</small>
+        </article>
+      </div>
+
+      <section class="playground-shell">
+        <div class="playground-toolbar">
+          <div class="hstack gap-2" role="tablist" aria-label="Playground scenarios" id="scenario-buttons">
+            <button type="button" role="tab" aria-selected="true" data-scenario="ops">1. Ops Rollback</button>
+            <button type="button" role="tab" aria-selected="false" data-variant="secondary" data-scenario="flight">2. Live Patch</button>
+            <button type="button" role="tab" aria-selected="false" data-variant="secondary" data-scenario="stream">3. Stream Replay</button>
+            <button type="button" role="tab" aria-selected="false" data-variant="secondary" data-scenario="dashboard">4. Oat Dashboard</button>
+          </div>
+          <div class="hstack gap-2">
+            <button id="btn-patch-demo" type="button" class="outline" hidden>⚡ Patch /flights/0/price</button>
+            <button id="btn-replay-stream" type="button" class="outline">▶ Replay Stream</button>
+            <button id="btn-toast-demo" type="button" class="outline">🔔 Test oat:toast</button>
+          </div>
+        </div>
+
+        <div class="playground-grid">
+          <!-- Left: Live Rendered Oat A2UI Surface -->
+          <div class="playground-col">
+            <article class="card playground-surface-card">
+              <header class="hstack justify-between surface-card-head">
+                <div class="hstack gap-2">
+                  <strong>Live &lt;ot-a2ui-surface&gt;</strong>
+                  <code id="active-surface-id">ops-triage</code>
+                </div>
+                <span class="badge" data-variant="success" id="stream-badge">live</span>
+              </header>
+              <ot-a2ui-surface id="live-surface"></ot-a2ui-surface>
+            </article>
+
+            <ot-a2ui-inspector id="live-inspector" for="live-surface"></ot-a2ui-inspector>
+          </div>
+
+          <!-- Right: Live Editable A2UI v1.0 JSONL Payload -->
+          <div class="playground-col">
+            <article class="card editor-card">
+              <header class="hstack justify-between surface-card-head">
+                <strong>A2UI v1.0 Wire Stream (JSONL)</strong>
+                <div class="hstack gap-1">
+                  <button id="btn-apply-json" type="button">Apply JSON</button>
+                  <button id="btn-reset-json" type="button" data-variant="secondary">Reset</button>
+                </div>
+              </header>
+              <p class="text-light editor-hint">
+                Edit any component, <code>@path</code> binding, or <code>@call</code> rule below and click <strong>Apply JSON</strong> — rendered live by the real <code>oat-a2ui</code> engine.
+              </p>
+              <textarea id="json-editor" class="json-editor" spellcheck="false" aria-label="A2UI v1.0 JSONL payload"></textarea>
+              <small id="editor-error" class="ot-a2ui-field-error" role="alert" hidden></small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-grid">
+        <article class="card">
+          <h3>Light DOM, Native Oat Styling</h3>
+          <p class="text-light">
+            Renders directly into <code>&lt;article class="card"&gt;</code>, <code>&lt;dialog&gt;</code>, <code>&lt;ot-tabs&gt;</code>, and <code>[role="alert"]</code>. Your existing Oat CSS tokens and <code>data-theme="dark"</code> apply automatically.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Surgical JSON-Pointer Reactivity</h3>
+          <p class="text-light">
+            <code>updateDataModel</code> patches only the bound DOM property or text node — never tearing down mounted inputs, open dialogs, or active tabs mid-interaction.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Bidirectional A2UI v1.0 RPC</h3>
+          <p class="text-light">
+            Supports <code>action</code> events, local &amp; remote <code>callAgentFunction</code> RPC, and <code>callRendererFunction</code> (like popping <code>oat:toast</code> without mutating the tree).
+          </p>
+        </article>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: COMPONENTS ==================== -->
+    <section id="view-components" class="site-view" hidden>
+      <div class="section-head">
+        <h2>Component Catalog</h2>
+        <p class="text-light">
+          Every example below is rendered live by <code>&lt;ot-a2ui-surface&gt;</code> using Oat's semantic HTML primitives.
+        </p>
+        <div class="hstack gap-2" id="catalog-filters">
+          <button type="button" data-filter="all">All (28)</button>
+          <button type="button" data-variant="secondary" data-filter="basic">A2UI v1.0 Basic (18)</button>
+          <button type="button" data-variant="secondary" data-filter="oat">oat.ink:extended (10)</button>
+        </div>
+      </div>
+
+      <div id="component-gallery" class="gallery-grid"></div>
+
+      <article class="card mt-6">
+        <h3>Standard &amp; Oat Functions (15 built-in)</h3>
+        <p class="text-light">Zero-dependency evaluators usable in <code>{"@call": "..."}</code> bindings, <code>checks</code> validation rules, and <code>callRendererFunction</code>:</p>
+        <div class="hstack gap-2" id="functions-list"></div>
+      </article>
+    </section>
+
+    <!-- ==================== VIEW 3: GET STARTED ==================== -->
+    <section id="view-start" class="site-view" hidden>
+      <div class="section-head">
+        <h2>Add oat-a2ui to your app</h2>
+        <p class="text-light">
+          Drop into any HTML page with zero build step, integrate via ESM/TypeScript, or hand the setup prompt below straight to your coding agent.
+        </p>
+      </div>
+
+      <div class="start-tabs hstack gap-2" id="start-mode-tabs">
+        <button type="button" data-start-mode="agent">With a coding agent</button>
+        <button type="button" data-variant="secondary" data-start-mode="html">Zero-build HTML</button>
+        <button type="button" data-variant="secondary" data-start-mode="ts">npm / TypeScript</button>
+      </div>
+
+      <article class="card start-code-card">
+        <header class="hstack justify-between surface-card-head">
+          <strong id="start-code-title">setup-oat-a2ui.md</strong>
+          <button id="btn-copy-start" type="button" class="outline">Copy</button>
+        </header>
+        <pre class="start-pre"><code id="start-code-block"></code></pre>
+      </article>
+
+      <div class="why-grid mt-6">
+        <article class="card">
+          <h4>Live A2UI v1.0 Catalog Document</h4>
+          <p class="text-light">
+            Point ADK, Antigravity, CopilotKit, or <code>SkillGenerator</code> directly at the exported schema:
+          </p>
+          <p><a href="./catalog.json" target="_blank" rel="noopener"><code>https://mr-karan.github.io/oat-a2ui/catalog.json</code></a></p>
+        </article>
+        <article class="card">
+          <h4>Extend or Override Components</h4>
+          <p class="text-light">
+            Use <code>createCatalog({ id, extends: [basicCatalog, oatCatalog], components, overrides })</code> to expose your own app widgets safely to agents.
+          </p>
+        </article>
+        <article class="card">
+          <h4>Transport Agnostic</h4>
+          <p class="text-light">
+            Ships with <code>connectSSE</code>, <code>connectWebSocket</code>, and <code>createActionPoster</code> — works with AG-UI, A2A, MCP, or any Go/Node/Python endpoint.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <hr />
+    <div class="hstack justify-between">
+      <small class="text-light">
+        Built with <a href="https://oat.ink" target="_blank" rel="noopener">Oat UI</a> for the <a href="https://a2ui.org" target="_blank" rel="noopener">A2UI v1.0</a> specification. MIT License.
+      </small>
+      <div class="hstack gap-2">
+        <a href="./catalog.json" target="_blank" rel="noopener" class="text-light"><small>catalog.json</small></a>
+        <a href="https://github.com/mr-karan/oat-a2ui" target="_blank" rel="noopener" class="text-light"><small>GitHub</small></a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
