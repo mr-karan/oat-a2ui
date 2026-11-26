@@ -881,7 +881,6 @@ function renderTheme() {
   const next = theme === 'dark' ? 'light' : 'dark';
   themeBtn.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
   themeBtn.setAttribute('aria-label', `Switch to ${next} theme`);
-  themeBtn.title = `Switch to ${next} theme`;
 }
 
 themeBtn.addEventListener('click', () => {
