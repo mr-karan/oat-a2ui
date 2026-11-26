@@ -1,0 +1,191 @@
+/*
+ * oat-a2ui — Thin @layer components supplement for Oat UI (oat.ink).
+ * Inherits all colors, spacing, typography, radii, and light-dark() tokens from Oat.
+ */
+
+@layer components {
+  ot-a2ui-surface {
+    display: block;
+  }
+
+  .ot-a2ui-slot {
+    display: contents;
+  }
+
+  [data-a2ui-weighted="true"] {
+    flex: var(--ot-a2ui-weight, 1) 1 0%;
+    min-width: 0;
+  }
+
+  /* Layout primitives (Row / Column / List) */
+  .ot-a2ui-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-3, 0.75rem);
+    justify-content: var(--ot-a2ui-justify, flex-start);
+    align-items: var(--ot-a2ui-align, stretch);
+  }
+
+  .ot-a2ui-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3, 0.75rem);
+    justify-content: var(--ot-a2ui-justify, flex-start);
+    align-items: var(--ot-a2ui-align, stretch);
+  }
+
+  .ot-a2ui-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2, 0.5rem);
+    align-items: var(--ot-a2ui-align, stretch);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ot-a2ui-list[data-direction="horizontal"] {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-block-end: var(--space-1, 0.25rem);
+  }
+
+  /* Media */
+  .ot-a2ui-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1, 0.25rem);
+  }
+
+  .ot-a2ui-image {
+    display: block;
+    max-width: 100%;
+    border-radius: var(--radius-medium, 0.25rem);
+    object-fit: var(--ot-a2ui-fit, cover);
+  }
+
+  .ot-a2ui-image[data-variant="icon"] {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .ot-a2ui-image[data-variant="avatar"] {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-full, 9999px);
+  }
+
+  .ot-a2ui-image[data-variant="smallFeature"] {
+    width: 100%;
+    max-height: 10rem;
+  }
+
+  .ot-a2ui-image[data-variant="mediumFeature"] {
+    width: 100%;
+    max-height: 16rem;
+  }
+
+  .ot-a2ui-image[data-variant="largeFeature"],
+  .ot-a2ui-image[data-variant="header"] {
+    width: 100%;
+    max-height: 22rem;
+  }
+
+  .ot-a2ui-media {
+    width: 100%;
+    border-radius: var(--radius-medium, 0.25rem);
+  }
+
+  /* Vertical Divider */
+  .ot-a2ui-divider-vertical {
+    width: 1px;
+    align-self: stretch;
+    background-color: var(--border);
+    min-height: 1rem;
+  }
+
+  /* Icon */
+  .ot-a2ui-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.15em;
+    flex-shrink: 0;
+  }
+
+  .ot-a2ui-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Form controls & validation */
+  .ot-a2ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1, 0.25rem);
+  }
+
+  .ot-a2ui-field-error {
+    color: var(--danger);
+    font-size: var(--text-8, 0.75rem);
+  }
+
+  .ot-a2ui-slider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .ot-a2ui-slider-output {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: var(--text-8, 0.75rem);
+    color: var(--muted-foreground);
+  }
+
+  /* ChoicePicker chips */
+  .ot-a2ui-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .ot-a2ui-chip[aria-pressed="true"] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+
+  /* Streaming placeholder */
+  .ot-a2ui-placeholder {
+    min-height: 2.25rem;
+    width: 100%;
+  }
+
+  /* Text variants */
+  .ot-a2ui-text > :first-child { margin-block-start: 0; }
+  .ot-a2ui-text > :last-child { margin-block-end: 0; }
+
+  /* Built-in Inspector */
+  .ot-a2ui-inspector {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3, 0.75rem);
+  }
+
+  .ot-a2ui-inspector-tab {
+    padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+    font-size: var(--text-8, 0.75rem);
+  }
+
+  .ot-a2ui-inspector-pre {
+    margin: 0;
+    max-height: 24rem;
+    overflow: auto;
+    font-size: var(--text-8, 0.75rem);
+  }
+}
