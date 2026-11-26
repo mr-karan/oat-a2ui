@@ -1,0 +1,47 @@
+{
+  "name": "oat-a2ui",
+  "version": "0.1.0",
+  "description": "Zero-dependency, Light-DOM A2UI v1.0 renderer built for Oat UI (oat.ink)",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "import": "./dist/dom/index.js"
+    },
+    "./catalog-basic": {
+      "types": "./dist/catalogs/basic/index.d.ts",
+      "import": "./dist/catalogs/basic/index.js"
+    },
+    "./catalog-oat": {
+      "types": "./dist/catalogs/oat/index.d.ts",
+      "import": "./dist/catalogs/oat/index.js"
+    },
+    "./styles.css": "./src/styles/oat-a2ui.css"
+  },
+  "files": [
+    "dist",
+    "src/styles/oat-a2ui.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "a2ui",
+    "oat",
+    "oat-ui",
+    "generative-ui",
+    "web-components",
+    "zero-dependency"
+  ]
+}
