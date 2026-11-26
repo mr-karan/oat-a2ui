@@ -1,11 +1,27 @@
-/* Thin site layout polish on top of Oat UI (oat.min.css) */
+/* Thin editorial polish on top of Oat UI (oat.min.css) with Swiss neo-grotesque Geist typography */
+
+:root {
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.025em;
+}
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   background-color: color-mix(in srgb, var(--background) 88%, transparent);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -23,12 +39,13 @@
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-5);
+  letter-spacing: -0.02em;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-5);
   flex-wrap: wrap;
 }
 
@@ -37,6 +54,7 @@
   font-size: var(--text-7);
   color: var(--muted-foreground);
   font-weight: var(--font-medium);
+  transition: color var(--transition-fast);
 }
 
 .nav-links a:hover,
@@ -62,8 +80,8 @@
 
 .hero h1 {
   margin-block: 0 var(--space-3);
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 
 .hero-lead {
@@ -93,51 +111,151 @@
 }
 
 .playground-shell {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin-block-end: var(--space-8);
+  scroll-margin-top: 5rem;
+  margin-block-end: var(--space-10);
 }
 
-.playground-toolbar {
+.studio-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background-color: var(--card);
+  box-shadow: var(--shadow-small);
+  overflow: hidden;
+}
+
+.studio-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--faint);
+  border-bottom: 1px solid var(--border);
 }
 
-.playground-grid {
+.studio-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.studio-btn {
+  padding: 0.35rem 0.7rem;
+  font-size: var(--text-8);
+  gap: 0.4rem;
+}
+
+.studio-btn svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+}
+
+.studio-panes {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: var(--space-4);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: stretch;
 }
 
-.playground-col {
+.studio-pane {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
   min-width: 0;
+}
+
+.studio-preview-pane {
+  border-inline-end: 1px solid var(--border);
+}
+
+.studio-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  min-height: 3.1rem;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--success);
+  flex-shrink: 0;
+}
+
+.surface-pill {
+  font-size: var(--text-8);
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-small);
+}
+
+.studio-canvas {
+  padding: var(--space-5);
+  flex: 1;
+}
+
+.studio-wire-pane {
+  background-color: var(--faint);
+}
+
+.studio-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.json-editor {
+  flex: 1;
+  width: 100%;
+  min-height: 30rem;
+  margin: 0;
+  padding: var(--space-4);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  tab-size: 2;
+  resize: vertical;
+  scrollbar-width: thin;
+}
+
+.json-editor:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.studio-editor-err {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.studio-inspector-wrap {
+  padding: var(--space-4);
+}
+
+.studio-inspector-wrap .ot-a2ui-inspector {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+
+.studio-inspector-wrap .ot-a2ui-inspector-pre {
+  max-height: 27rem;
+  scrollbar-width: thin;
 }
 
 .surface-card-head {
   padding-block-end: var(--space-3);
   margin-block-end: var(--space-3);
   border-bottom: 1px solid var(--border);
-}
-
-.editor-hint {
-  font-size: var(--text-8);
-  margin-block: 0 var(--space-2);
-}
-
-.json-editor {
-  font-family: var(--font-mono);
-  font-size: var(--text-8);
-  min-height: 31rem;
-  line-height: 1.5;
-  tab-size: 2;
 }
 
 .why-grid {
@@ -159,38 +277,228 @@
   margin-block-start: 0;
 }
 
-.gallery-grid {
+/* ==================== COMPONENTS SIDEBAR LAYOUT (a2ui.open.bot inspired) ==================== */
+
+.components-layout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: var(--space-8);
   align-items: start;
 }
 
-.gallery-card {
+.components-sidebar {
+  min-width: 0;
+}
+
+.sidebar-sticky {
+  position: sticky;
+  top: 4.75rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding-inline-end: var(--space-2);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 
-.gallery-card-head {
+.sidebar-search-wrap input {
+  margin-block-start: 0;
+  font-size: var(--text-8);
+  padding: var(--space-2) var(--space-3);
+}
+
+.components-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+  padding: var(--space-1) var(--space-2);
+  margin-block-end: 2px;
+}
+
+.nav-group-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--faint-foreground);
+}
+
+.nav-item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0.38rem var(--space-2);
+  border-radius: var(--radius-medium);
+  font-size: var(--text-7);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-item:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+.nav-item[aria-current="page"] {
+  background-color: var(--secondary);
+  color: var(--foreground);
+  font-weight: var(--font-medium);
+}
+
+.nav-item-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background-color: var(--border);
+}
+
+.nav-item-dot.oat {
+  background-color: var(--success);
+}
+
+.component-detail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block-end: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.detail-header h2 {
+  margin: 0;
+}
+
+.detail-desc {
+  margin: 0;
+  font-size: var(--text-5);
+  color: var(--muted-foreground);
+}
+
+.detail-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.detail-preview-stage {
+  padding: var(--space-5);
+  background: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+}
+
+/* Oat's .table min-width: 320px overflows narrow cards; let the wrapper scroll instead. */
+.component-detail .table {
+  min-width: 0;
+}
+
+.detail-json-pre {
+  margin: 0;
+  max-height: 24rem;
+  overflow: auto;
+  font-size: var(--text-8);
+  line-height: 1.5;
+}
+
+.detail-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+/* Overview directory grid */
+.overview-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.overview-group h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.overview-card {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.overview-card:hover {
+  border-color: var(--ring);
+  box-shadow: var(--shadow-small);
+  transform: translateY(-1px);
+}
+
+.overview-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
 }
 
-.gallery-demo-box {
-  padding: var(--space-4);
-  background: var(--faint);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
+.overview-card strong {
+  font-size: var(--text-6);
 }
 
-.gallery-json {
-  margin: 0;
-  font-size: var(--text-8);
-  max-height: 16rem;
-  overflow: auto;
+.overview-card small {
+  color: var(--muted-foreground);
+  line-height: 1.45;
 }
 
 .start-tabs {
@@ -205,17 +513,112 @@
   line-height: 1.55;
 }
 
+.start-pre[data-wrap="true"],
+.start-pre[data-wrap="true"] code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .site-footer {
   padding-block-end: var(--space-8);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .stats-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .playground-grid,
-  .why-grid,
-  .gallery-grid {
+  .studio-panes,
+  .why-grid {
     grid-template-columns: 1fr;
   }
+  .studio-preview-pane {
+    border-inline-end: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .json-editor {
+    min-height: 20rem;
+  }
+  .components-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .sidebar-sticky {
+    position: static;
+    max-height: none;
+    padding-inline-end: 0;
+    border-bottom: 1px solid var(--border);
+    padding-block-end: var(--space-4);
+  }
+  /* Keep the stacked catalog list short so the detail view stays reachable. */
+  .components-nav {
+    max-height: 15rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .overview-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  /* Compact two-row header: brand + actions, then a single scrollable nav row. */
+  .site-nav {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-2);
+  }
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: nowrap;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links a {
+    white-space: nowrap;
+  }
+  /* catalog.json is already linked from the hero and the footer. */
+  .nav-links a[href="./catalog.json"] {
+    display: none;
+  }
+  .site-nav > .hstack .button,
+  .site-nav > .hstack button {
+    padding-inline: var(--space-3);
+  }
+  .site-main {
+    padding-block-start: var(--space-6);
+  }
+  /* Segmented tab bars scroll sideways instead of widening the page. */
+  .studio-bar [role="tablist"],
+  .start-tabs {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .studio-bar [role="tablist"] [role="tab"],
+  .start-tabs [role="tab"] {
+    flex-shrink: 0;
+  }
+  html .toast-container[data-placement^="top"] {
+    top: calc(6rem + var(--space-2));
+  }
+}
+
+@media (max-width: 560px) {
+  .overview-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Oat's component rules override its base-layer [hidden]; keep hidden elements hidden. */
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
+/* Keep top toasts below the sticky header instead of covering its buttons. */
+.toast-container[data-placement^="top"] {
+  top: calc(4rem + var(--space-2));
 }

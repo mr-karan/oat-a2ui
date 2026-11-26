@@ -1,5 +1,5 @@
 /**
- * Real A2UI v1.0 payloads for the Playground scenarios and Component Gallery.
+ * Real A2UI v1.0 payloads for the Playground scenarios and all 28 individual Component showcases.
  */
 
 export const SCENARIOS = {
@@ -430,54 +430,441 @@ export const SCENARIOS = {
   },
 };
 
-export const GALLERY_ITEMS = [
+export const COMPONENT_CATEGORIES = [
+  'Layout',
+  'Navigation & Overlay',
+  'Content & Media',
+  'Inputs',
+  'Data Display',
+  'Feedback',
+];
+
+/** All 28 individual components with dedicated live demos & prop documentation. */
+export const COMPONENT_DOCS = [
+  /* ==================== LAYOUT (6) ==================== */
   {
-    name: 'Text',
-    group: 'basic',
-    desc: 'Headings, body, captions, and safe zero-innerHTML Markdown.',
+    name: 'Row',
+    category: 'Layout',
+    catalog: 'basic',
+    htmlTag: '<div class="ot-a2ui-row">',
+    desc: 'Horizontal flex container supporting justify, align, and proportional child weight.',
+    props: [
+      { name: 'children', type: 'ChildList', required: true, desc: 'Static array of IDs or data-model template.' },
+      { name: 'justify', type: 'start | center | end | spaceBetween | spaceAround | spaceEvenly', required: false, desc: 'Main-axis distribution.' },
+      { name: 'align', type: 'start | center | end | stretch', required: false, desc: 'Cross-axis alignment.' },
+    ],
     payload: {
       version: '1.0',
       createSurface: {
-        surfaceId: 'gal-text',
+        surfaceId: 'doc-row',
         components: [
-          { id: 'root', component: 'Text', text: '#### Semantic Markdown\nRenders **bold**, *italic*, and `inline code` with zero `innerHTML`.' },
+          { id: 'root', component: 'Row', justify: 'spaceBetween', align: 'center', children: ['c1', 'c2', 'c3'] },
+          { id: 'c1', component: 'Card', child: 't1', weight: 1 },
+          { id: 'c2', component: 'Card', child: 't2', weight: 2 },
+          { id: 'c3', component: 'Card', child: 't3', weight: 1 },
+          { id: 't1', component: 'Text', text: '**weight: 1**' },
+          { id: 't2', component: 'Text', text: '**weight: 2** (grows proportionally)' },
+          { id: 't3', component: 'Text', text: '**weight: 1**' },
         ],
       },
     },
   },
   {
-    name: 'Button',
-    group: 'basic',
-    desc: 'Primary, secondary, danger, outline, icon, copy, and action dispatch.',
+    name: 'Column',
+    category: 'Layout',
+    catalog: 'basic',
+    htmlTag: '<div class="ot-a2ui-column">',
+    desc: 'Vertical flex stack for composing forms, sections, and card interiors.',
+    props: [
+      { name: 'children', type: 'ChildList', required: true, desc: 'Ordered child component IDs or template.' },
+      { name: 'justify', type: 'start | center | end | spaceBetween', required: false, desc: 'Vertical distribution.' },
+      { name: 'align', type: 'start | center | end | stretch', required: false, desc: 'Horizontal alignment.' },
+    ],
     payload: {
       version: '1.0',
       createSurface: {
-        surfaceId: 'gal-button',
+        surfaceId: 'doc-column',
         components: [
-          { id: 'root', component: 'Row', children: ['b1', 'b2', 'b3'] },
+          { id: 'root', component: 'Column', children: ['h', 'p', 'b'] },
+          { id: 'h', component: 'Text', variant: 'h4', text: 'Vertical Stack' },
+          { id: 'p', component: 'Text', text: 'Children stack cleanly using Oat spacing tokens (`--space-3`).' },
+          { id: 'b', component: 'Button', variant: 'secondary', label: 'Continue', action: { event: { name: 'continue' } } },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Grid',
+    category: 'Layout',
+    catalog: 'oat',
+    htmlTag: '<div class="row"><div class="col-*">',
+    desc: 'Responsive 12-column Oat grid that automatically stacks cleanly on small viewports.',
+    props: [
+      { name: 'children', type: 'ChildList', required: true, desc: 'Static IDs or template items placed into grid cells.' },
+      { name: 'columns', type: 'number', required: false, desc: 'Equal column count (1–12) when spans are omitted.' },
+      { name: 'spans', type: 'number[]', required: false, desc: 'Per-child 12-column span array, e.g. [4, 8].' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-grid',
+        components: [
+          { id: 'root', '@catalogId': 'oat.ink:extended', component: 'Grid', spans: [4, 8], children: ['left', 'right'] },
+          { id: 'left', component: 'Card', child: 'lt' },
+          { id: 'right', component: 'Card', child: 'rt' },
+          { id: 'lt', component: 'Text', text: '**.col-4**\nSidebar metrics' },
+          { id: 'rt', component: 'Text', text: '**.col-8**\nPrimary content pane — collapses cleanly on mobile.' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Card',
+    category: 'Layout',
+    catalog: 'basic',
+    htmlTag: '<article class="card">',
+    desc: 'Semantic Oat card surface inheriting --card, --border, --radius-medium, and --shadow-small.',
+    props: [
+      { name: 'child', type: 'ComponentId', required: true, desc: 'Single root child rendered inside the card.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-card',
+        components: [
+          { id: 'root', component: 'Card', child: 'body' },
+          { id: 'body', component: 'Column', children: ['h', 't'] },
+          { id: 'h', component: 'Text', variant: 'h4', text: 'Deployment Summary' },
+          { id: 't', component: 'Text', text: 'All 12 allocations passed health checks in `ap-south-1`.' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'List',
+    category: 'Layout',
+    catalog: 'basic',
+    htmlTag: '<ul class="ot-a2ui-list unstyled">',
+    desc: 'Static or data-template list with keyed reconciliation and scoped relative JSON Pointers.',
+    props: [
+      { name: 'children', type: 'ChildList', required: true, desc: 'Array of IDs or `{ componentId, path }` template.' },
+      { name: 'direction', type: 'vertical | horizontal', required: false, desc: 'Scroll axis.' },
+      { name: 'align', type: 'start | center | end | stretch', required: false, desc: 'Cross-axis item alignment.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-list',
+        dataModel: {
+          tasks: [
+            { id: '1', title: 'Rotate TLS certificates', owner: 'edge-bot' },
+            { id: '2', title: 'Compact ClickHouse partitions', owner: 'db-agent' },
+            { id: '3', title: 'Verify offsite Restic snapshot', owner: 'backup-agent' },
+          ],
+        },
+        components: [
+          { id: 'root', component: 'List', children: { componentId: 'row', path: '/tasks' } },
+          { id: 'row', component: 'Card', child: 'inner' },
+          { id: 'inner', component: 'Row', justify: 'spaceBetween', align: 'center', children: ['title', 'owner'] },
+          { id: 'title', component: 'Text', text: { '@path': 'title' } },
+          { id: 'owner', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'secondary', text: { '@path': 'owner' } },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Divider',
+    category: 'Layout',
+    catalog: 'basic',
+    htmlTag: '<hr> / role="separator"',
+    desc: 'Horizontal native <hr> or vertical ARIA separator line.',
+    props: [
+      { name: 'axis', type: 'horizontal | vertical', required: false, desc: 'Separator orientation (default horizontal).' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-divider',
+        components: [
+          { id: 'root', component: 'Column', children: ['top', 'hr', 'bottom'] },
+          { id: 'top', component: 'Text', text: 'Section A — Primary metrics' },
+          { id: 'hr', component: 'Divider', axis: 'horizontal' },
+          { id: 'bottom', component: 'Text', variant: 'caption', text: 'Section B — Audit footer' },
+        ],
+      },
+    },
+  },
+
+  /* ==================== NAVIGATION & OVERLAY (3) ==================== */
+  {
+    name: 'Tabs',
+    category: 'Navigation & Overlay',
+    catalog: 'basic',
+    htmlTag: '<ot-tabs>',
+    desc: 'Oat native <ot-tabs> with ARIA tablist/tabpanel wiring and roving arrow-key navigation.',
+    props: [
+      { name: 'tabs', type: 'Array<{ title: DynamicString, child: ComponentId }>', required: true, desc: 'Ordered tab definitions.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-tabs',
+        components: [
+          {
+            id: 'root',
+            component: 'Tabs',
+            tabs: [
+              { title: 'Logs', child: 't1' },
+              { title: 'Latency', child: 't2' },
+              { title: 'Config', child: 't3' },
+            ],
+          },
+          { id: 't1', component: 'Text', text: '`12:04:01Z` `200 OK` GET `/v1/health` (1.9ms)' },
+          { id: 't2', component: 'Text', text: 'p50: **1.8ms** · p95: **4.2ms** · p99: **9.1ms**' },
+          { id: 't3', component: 'Text', text: 'Max connections: `256` · Keep-alive: `60s`' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Modal',
+    category: 'Navigation & Overlay',
+    catalog: 'basic',
+    htmlTag: '<dialog>',
+    desc: 'Native HTML <dialog> modal with Oat @starting-style transitions and Esc/backdrop dismissal.',
+    props: [
+      { name: 'trigger', type: 'ComponentId', required: true, desc: 'Component that opens the dialog on click.' },
+      { name: 'content', type: 'ComponentId', required: true, desc: 'Component tree rendered inside <dialog>.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-modal',
+        components: [
+          { id: 'root', component: 'Modal', trigger: 'trig', content: 'body' },
+          { id: 'trig', component: 'Button', variant: 'primary', label: 'Open Native <dialog>', action: {} },
+          { id: 'body', component: 'Column', children: ['mh', 'mp'] },
+          { id: 'mh', component: 'Text', variant: 'h4', text: 'Native HTML Dialog' },
+          { id: 'mp', component: 'Text', text: 'Styled purely by Oat `dialog.css` — zero JS modal dependencies. Press **Esc** or click Close.' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Dropdown',
+    category: 'Navigation & Overlay',
+    catalog: 'oat',
+    htmlTag: '<ot-dropdown> + <menu popover>',
+    desc: 'Oat <ot-dropdown> popover menu with auto-flip positioning, keyboard navigation, and A2UI action dispatch.',
+    props: [
+      { name: 'label', type: 'DynamicString', required: true, desc: 'Trigger button text.' },
+      { name: 'items', type: 'Array<{ label: DynamicString, action: Action }>', required: true, desc: 'Menu items executing A2UI actions.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-dropdown',
+        components: [
+          {
+            id: 'root',
+            '@catalogId': 'oat.ink:extended',
+            component: 'Dropdown',
+            label: 'Cluster Actions ▾',
+            items: [
+              { label: 'Export JSON Snapshot', action: { event: { name: 'export_snapshot' } } },
+              { label: 'Purge Edge Cache', action: { event: { name: 'purge_cache' } } },
+              { label: 'Rotate API Token', action: { event: { name: 'rotate_token' } } },
+            ],
+          },
+        ],
+      },
+    },
+  },
+
+  /* ==================== CONTENT & MEDIA (5) ==================== */
+  {
+    name: 'Text',
+    category: 'Content & Media',
+    catalog: 'basic',
+    htmlTag: '<h1>..<h5> / <p> / <small>',
+    desc: 'Displays headings, body prose, captions, and safe zero-innerHTML Markdown.',
+    props: [
+      { name: 'text', type: 'DynamicString', required: true, desc: 'Text or Markdown string (bound via literal, @path, or @call).' },
+      { name: 'variant', type: 'h1..h5 | body | caption', required: false, desc: 'Semantic HTML tag variant.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-text',
+        components: [
+          { id: 'root', component: 'Column', children: ['h', 'b', 'c'] },
+          { id: 'h', component: 'Text', variant: 'h3', text: 'Safe Zero-innerHTML Markdown' },
+          { id: 'b', component: 'Text', text: 'Supports **bold**, *italic*, `inline code`, lists, and sanitized [links](https://a2ui.org).' },
+          { id: 'c', component: 'Text', variant: 'caption', text: 'Caption variant renders semantic <small class="text-light">.' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Image',
+    category: 'Content & Media',
+    catalog: 'basic',
+    htmlTag: '<figure><img loading="lazy">',
+    desc: 'Lazy-loaded image with protocol sanitization, object-fit mapping, and avatar/feature size variants.',
+    props: [
+      { name: 'url', type: 'DynamicString', required: true, desc: 'Image URL (blocks javascript: and unsafe schemes).' },
+      { name: 'description', type: 'DynamicString', required: false, desc: 'Accessible alt text.' },
+      { name: 'fit', type: 'contain | cover | fill | none | scaleDown', required: false, desc: 'CSS object-fit.' },
+      { name: 'variant', type: 'icon | avatar | smallFeature | mediumFeature | largeFeature | header', required: false, desc: 'Preset dimensions.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-image',
+        components: [
+          { id: 'root', component: 'Row', align: 'center', children: ['img', 'txt'] },
+          {
+            id: 'img',
+            component: 'Image',
+            url: './assets/oat-mark.svg',
+            description: 'Oat UI mark',
+            variant: 'avatar',
+            fit: 'contain',
+          },
+          { id: 'txt', component: 'Text', text: '**Avatar variant** with `sanitizeUrl` protocol allowlisting.' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Icon',
+    category: 'Content & Media',
+    catalog: 'basic',
+    htmlTag: '<span class="ot-a2ui-icon"><svg>',
+    desc: 'Crisp inline SVG icons constructed via createElementNS (zero innerHTML, extensible via registerIcon).',
+    props: [
+      { name: 'name', type: 'DynamicString', required: true, desc: 'Icon name (check, alert, info, bolt, shield, flight, copy, search, settings, etc.).' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-icon',
+        components: [
+          { id: 'root', component: 'Row', align: 'center', children: ['i1', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7'] },
+          { id: 'i1', component: 'Icon', name: 'check' },
+          { id: 'i2', component: 'Icon', name: 'bolt' },
+          { id: 'i3', component: 'Icon', name: 'shield' },
+          { id: 'i4', component: 'Icon', name: 'flight' },
+          { id: 'i5', component: 'Icon', name: 'search' },
+          { id: 'i6', component: 'Icon', name: 'settings' },
+          { id: 'i7', component: 'Icon', name: 'mail' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Video',
+    category: 'Content & Media',
+    catalog: 'basic',
+    htmlTag: '<figure><video controls>',
+    desc: 'Native HTML5 video player with sanitized media & poster URLs.',
+    props: [
+      { name: 'url', type: 'DynamicString', required: true, desc: 'Sanitized video source URL.' },
+      { name: 'posterUrl', type: 'DynamicString', required: false, desc: 'Optional poster frame URL.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-video',
+        components: [
+          { id: 'root', component: 'Column', children: ['v', 'cap'] },
+          { id: 'v', component: 'Video', url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4' },
+          { id: 'cap', component: 'Text', variant: 'caption', text: 'Native <video controls preload="metadata"> element.' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'AudioPlayer',
+    category: 'Content & Media',
+    catalog: 'basic',
+    htmlTag: '<figure><audio controls>',
+    desc: 'Native HTML5 audio player with accessible <figcaption> description.',
+    props: [
+      { name: 'url', type: 'DynamicString', required: true, desc: 'Sanitized audio source URL.' },
+      { name: 'description', type: 'DynamicString', required: false, desc: 'Track title or caption.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-audio',
+        components: [
+          {
+            id: 'root',
+            component: 'AudioPlayer',
+            url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+            description: 'Sample CC0 audio clip rendered with native browser controls.',
+          },
+        ],
+      },
+    },
+  },
+
+  /* ==================== INPUTS (7) ==================== */
+  {
+    name: 'Button',
+    category: 'Inputs',
+    catalog: 'basic',
+    htmlTag: '<button>',
+    desc: 'Oat button supporting variants, icons, CheckRule disabling, href/copy shortcuts, and async A2UI actions.',
+    props: [
+      { name: 'action', type: 'Action', required: true, desc: 'Dispatches `action.event` or `action.functionCall`.' },
+      { name: 'label / child', type: 'DynamicString | ComponentId', required: false, desc: 'Button text or child component.' },
+      { name: 'variant', type: 'primary | secondary | danger | outline | borderless', required: false, desc: 'Maps to Oat button styles.' },
+      { name: 'icon / copy / href', type: 'string', required: false, desc: 'Optional icon, clipboard copy, or sanitized external link.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-button',
+        components: [
+          { id: 'root', component: 'Row', children: ['b1', 'b2', 'b3', 'b4'] },
           { id: 'b1', component: 'Button', variant: 'primary', label: 'Deploy', icon: 'bolt', action: { event: { name: 'deploy' } } },
-          { id: 'b2', component: 'Button', variant: 'secondary', label: 'Copy ID', icon: 'copy', copy: 'deploy-42', action: {} },
-          { id: 'b3', component: 'Button', variant: 'danger', label: 'Delete', icon: 'trash', action: { event: { name: 'delete' } } },
+          { id: 'b2', component: 'Button', variant: 'secondary', label: 'Copy SHA', icon: 'copy', copy: '8f4745b', action: {} },
+          { id: 'b3', component: 'Button', variant: 'outline', label: 'Docs', icon: 'externalLink', href: 'https://a2ui.org', action: {} },
+          { id: 'b4', component: 'Button', variant: 'danger', label: 'Rollback', icon: 'trash', action: { event: { name: 'rollback' } } },
         ],
       },
     },
   },
   {
     name: 'TextField',
-    group: 'basic',
-    desc: 'Two-way JSON-Pointer binding with live CheckRule -> aria-invalid.',
+    category: 'Inputs',
+    catalog: 'basic',
+    htmlTag: '<label> + <input> / <textarea>',
+    desc: 'Two-way JSON-Pointer bound input with live CheckRule validation driving Oat aria-invalid styling.',
+    props: [
+      { name: 'label', type: 'DynamicString', required: true, desc: 'Accessible field label.' },
+      { name: 'value', type: 'DynamicString', required: true, desc: 'Two-way bound `@path`.' },
+      { name: 'variant', type: 'shortText | longText | number | obscured', required: false, desc: 'Input control type.' },
+      { name: 'checks', type: 'CheckRule[]', required: false, desc: 'Live validation rules (`required`, `email`, `length`, `regex`, `numeric`).' },
+    ],
     payload: {
       version: '1.0',
       createSurface: {
-        surfaceId: 'gal-tf',
+        surfaceId: 'doc-textfield',
         dataModel: { email: 'not-an-email' },
         components: [
           {
             id: 'root',
             component: 'TextField',
-            label: 'Work email (try fixing it!)',
+            label: 'Work email (type a valid email to clear the error)',
+            placeholder: 'you@company.com',
             value: { '@path': '/email' },
-            checks: [{ '@call': 'email', args: { value: { '@path': '/email' } } }],
+            checks: [
+              { '@call': 'required', args: { value: { '@path': '/email' } } },
+              { '@call': 'email', args: { value: { '@path': '/email' } } },
+            ],
           },
         ],
       },
@@ -485,33 +872,68 @@ export const GALLERY_ITEMS = [
   },
   {
     name: 'CheckBox',
-    group: 'basic',
-    desc: 'Oat semantic <label><input type="checkbox"> bound to boolean path.',
+    category: 'Inputs',
+    catalog: 'basic',
+    htmlTag: '<label><input type="checkbox">',
+    desc: 'Two-way boolean checkbox styled automatically by Oat label:has(input[type=checkbox]).',
+    props: [
+      { name: 'label', type: 'DynamicString', required: true, desc: 'Checkbox label.' },
+      { name: 'value', type: 'DynamicBoolean', required: true, desc: 'Two-way bound boolean `@path`.' },
+    ],
     payload: {
       version: '1.0',
       createSurface: {
-        surfaceId: 'gal-cb',
-        dataModel: { agree: true },
+        surfaceId: 'doc-checkbox',
+        dataModel: { rolling: true },
         components: [
-          { id: 'root', component: 'CheckBox', label: 'Enable zero-downtime rolling deploys', value: { '@path': '/agree' } },
+          { id: 'root', component: 'CheckBox', label: 'Enable zero-downtime rolling deploys', value: { '@path': '/rolling' } },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Switch',
+    category: 'Inputs',
+    catalog: 'oat',
+    htmlTag: '<input type="checkbox" role="switch">',
+    desc: 'Native Oat toggle switch with two-way boolean binding and CheckRule validation.',
+    props: [
+      { name: 'label', type: 'DynamicString', required: true, desc: 'Toggle label.' },
+      { name: 'value', type: 'DynamicBoolean', required: true, desc: 'Two-way bound boolean `@path`.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-switch',
+        dataModel: { autoHeal: true },
+        components: [
+          { id: 'root', '@catalogId': 'oat.ink:extended', component: 'Switch', label: 'Auto-restart unhealthy allocations', value: { '@path': '/autoHeal' } },
         ],
       },
     },
   },
   {
     name: 'ChoicePicker',
-    group: 'basic',
-    desc: 'Radio, checkbox, or filterable chip selections.',
+    category: 'Inputs',
+    catalog: 'basic',
+    htmlTag: '<fieldset> radios / checkboxes / chips',
+    desc: 'Single or multi-select picker supporting radio groups, checkboxes, toggleable chips, and live filtering.',
+    props: [
+      { name: 'options', type: 'Array<{ label: DynamicString, value: string }>', required: true, desc: 'Selectable options.' },
+      { name: 'value', type: 'DynamicStringList', required: true, desc: 'Two-way bound string[] `@path`.' },
+      { name: 'variant', type: 'mutuallyExclusive | multipleSelection', required: false, desc: 'Single vs multi selection.' },
+      { name: 'displayStyle / filterable', type: 'checkbox | chips / boolean', required: false, desc: 'Visual mode and search filter.' },
+    ],
     payload: {
       version: '1.0',
       createSurface: {
-        surfaceId: 'gal-cp',
+        surfaceId: 'doc-choicepicker',
         dataModel: { regions: ['ap-south-1'] },
         components: [
           {
             id: 'root',
             component: 'ChoicePicker',
-            label: 'Regions',
+            label: 'Target deployment regions',
             variant: 'multipleSelection',
             displayStyle: 'chips',
             filterable: true,
@@ -520,6 +942,7 @@ export const GALLERY_ITEMS = [
               { label: 'ap-south-1 (Mumbai)', value: 'ap-south-1' },
               { label: 'us-east-1 (Virginia)', value: 'us-east-1' },
               { label: 'eu-central-1 (Frankfurt)', value: 'eu-central-1' },
+              { label: 'ap-northeast-1 (Tokyo)', value: 'ap-northeast-1' },
             ],
           },
         ],
@@ -528,13 +951,20 @@ export const GALLERY_ITEMS = [
   },
   {
     name: 'Slider',
-    group: 'basic',
-    desc: 'Native range slider paired with a live <output> readout.',
+    category: 'Inputs',
+    catalog: 'basic',
+    htmlTag: '<input type="range"> + <output>',
+    desc: 'Numeric range slider synced with a live monospace <output> readout.',
+    props: [
+      { name: 'value', type: 'DynamicNumber', required: true, desc: 'Two-way bound numeric `@path`.' },
+      { name: 'min / max / steps', type: 'number', required: false, desc: 'Range bounds and step count.' },
+      { name: 'label', type: 'DynamicString', required: false, desc: 'Slider label.' },
+    ],
     payload: {
       version: '1.0',
       createSurface: {
-        surfaceId: 'gal-slider',
-        dataModel: { replicas: 4 },
+        surfaceId: 'doc-slider',
+        dataModel: { replicas: 6 },
         components: [
           { id: 'root', component: 'Slider', label: 'Worker Replicas', min: 1, max: 16, steps: 15, value: { '@path': '/replicas' } },
         ],
@@ -543,184 +973,48 @@ export const GALLERY_ITEMS = [
   },
   {
     name: 'DateTimeInput',
-    group: 'basic',
-    desc: 'Native date, time, or datetime-local input.',
+    category: 'Inputs',
+    catalog: 'basic',
+    htmlTag: '<input type="date|time|datetime-local">',
+    desc: 'Native browser date, time, or datetime-local picker bound to an ISO string.',
+    props: [
+      { name: 'value', type: 'DynamicString', required: true, desc: 'Two-way bound date/time string `@path`.' },
+      { name: 'enableDate / enableTime', type: 'boolean', required: false, desc: 'Chooses date, time, or datetime-local.' },
+      { name: 'min / max', type: 'string', required: false, desc: 'Optional ISO bounds.' },
+    ],
     payload: {
       version: '1.0',
       createSurface: {
-        surfaceId: 'gal-dt',
+        surfaceId: 'doc-datetime',
         dataModel: { window: '2026-12-01' },
         components: [
-          { id: 'root', component: 'DateTimeInput', label: 'Maintenance date', enableDate: true, value: { '@path': '/window' } },
+          { id: 'root', component: 'DateTimeInput', label: 'Maintenance window date', enableDate: true, value: { '@path': '/window' } },
         ],
       },
     },
   },
-  {
-    name: 'Tabs',
-    group: 'basic',
-    desc: 'Oat <ot-tabs> with ARIA roles and arrow-key navigation.',
-    payload: {
-      version: '1.0',
-      createSurface: {
-        surfaceId: 'gal-tabs',
-        components: [
-          { id: 'root', component: 'Tabs', tabs: [{ title: 'Logs', child: 't1' }, { title: 'Metrics', child: 't2' }] },
-          { id: 't1', component: 'Text', text: '`200 OK` GET /v1/health (2.1ms)' },
-          { id: 't2', component: 'Text', text: 'p50: **1.8ms** · p99: **9.4ms**' },
-        ],
-      },
-    },
-  },
-  {
-    name: 'Modal',
-    group: 'basic',
-    desc: 'Native <dialog> modal with Oat @starting-style animation.',
-    payload: {
-      version: '1.0',
-      createSurface: {
-        surfaceId: 'gal-modal',
-        components: [
-          { id: 'root', component: 'Modal', trigger: 'trig', content: 'body' },
-          { id: 'trig', component: 'Button', variant: 'secondary', label: 'Open Oat <dialog>', action: {} },
-          { id: 'body', component: 'Text', text: '#### Native HTML Dialog\nZero JavaScript modal libraries required — press **Esc** or Close.' },
-        ],
-      },
-    },
-  },
-  {
-    name: 'Card + Row + Column + Divider',
-    group: 'basic',
-    desc: 'Composable flex layouts with child weight and <hr> dividers.',
-    payload: {
-      version: '1.0',
-      createSurface: {
-        surfaceId: 'gal-layout',
-        components: [
-          { id: 'root', component: 'Card', child: 'col' },
-          { id: 'col', component: 'Column', children: ['r1', 'div', 'cap'] },
-          { id: 'r1', component: 'Row', justify: 'spaceBetween', align: 'center', children: ['ic', 'txt'] },
-          { id: 'ic', component: 'Icon', name: 'shield' },
-          { id: 'txt', component: 'Text', text: '**TLS Certificate Valid**', weight: 1 },
-          { id: 'div', component: 'Divider' },
-          { id: 'cap', component: 'Text', variant: 'caption', text: 'Expires in 84 days · Let’s Encrypt' },
-        ],
-      },
-    },
-  },
-  {
-    name: 'List (Data Template)',
-    group: 'basic',
-    desc: 'Keyed ChildList template bound to an array path with relative bindings.',
-    payload: {
-      version: '1.0',
-      createSurface: {
-        surfaceId: 'gal-list',
-        dataModel: { items: [{ id: '1', name: 'Redis cache warmed' }, { id: '2', name: 'Postgres WAL archived' }] },
-        components: [
-          { id: 'root', component: 'List', children: { componentId: 'item-txt', path: '/items' } },
-          { id: 'item-txt', component: 'Text', text: { '@call': 'formatString', args: { value: '• ${name}' } } },
-        ],
-      },
-    },
-  },
-  {
-    name: 'Image / Video / AudioPlayer / Icon',
-    group: 'basic',
-    desc: 'Protocol-sanitized media elements + built-in crisp SVG icons.',
-    payload: {
-      version: '1.0',
-      createSurface: {
-        surfaceId: 'gal-media',
-        components: [
-          { id: 'root', component: 'Row', align: 'center', children: ['i1', 'i2', 'i3', 'i4', 'lbl'] },
-          { id: 'i1', component: 'Icon', name: 'check' },
-          { id: 'i2', component: 'Icon', name: 'flight' },
-          { id: 'i3', component: 'Icon', name: 'bolt' },
-          { id: 'i4', component: 'Icon', name: 'shield' },
-          { id: 'lbl', component: 'Text', variant: 'caption', text: 'Inline SVG icons + sanitized media tags' },
-        ],
-      },
-    },
-  },
-  {
-    name: 'Alert',
-    group: 'oat',
-    desc: 'Oat [role="alert"][data-variant] callout banner.',
-    payload: {
-      version: '1.0',
-      createSurface: {
-        surfaceId: 'gal-alert',
-        components: [
-          { id: 'root', '@catalogId': 'oat.ink:extended', component: 'Alert', variant: 'success', title: 'Backup complete', message: '4.2 GB synced to S3 in 11s.' },
-        ],
-      },
-    },
-  },
-  {
-    name: 'Accordion',
-    group: 'oat',
-    desc: 'Zero-JS native <details><summary> accordion styled by Oat.',
-    payload: {
-      version: '1.0',
-      createSurface: {
-        surfaceId: 'gal-acc',
-        components: [
-          { id: 'root', '@catalogId': 'oat.ink:extended', component: 'Accordion', items: [{ title: 'Why Light DOM?', child: 'a1', open: true }, { title: 'Bundle size?', child: 'a2' }] },
-          { id: 'a1', component: 'Text', text: 'Oat styles semantic elements globally via CSS layers — Light DOM inherits everything automatically.' },
-          { id: 'a2', component: 'Text', text: 'Under 12 KB gzipped with zero runtime dependencies.' },
-        ],
-      },
-    },
-  },
-  {
-    name: 'Badge & Switch',
-    group: 'oat',
-    desc: 'Oat status pills (.badge) and native role="switch" toggles.',
-    payload: {
-      version: '1.0',
-      createSurface: {
-        surfaceId: 'gal-badge-sw',
-        dataModel: { dark: true },
-        components: [
-          { id: 'root', component: 'Column', children: ['badges', 'sw'] },
-          { id: 'badges', component: 'Row', children: ['b1', 'b2', 'b3'] },
-          { id: 'b1', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'success', text: 'Healthy' },
-          { id: 'b2', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'warning', text: 'Degraded' },
-          { id: 'b3', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'danger', text: 'Offline' },
-          { id: 'sw', '@catalogId': 'oat.ink:extended', component: 'Switch', label: 'Enable canary alerts', value: { '@path': '/dark' } },
-        ],
-      },
-    },
-  },
-  {
-    name: 'Progress & Meter',
-    group: 'oat',
-    desc: 'Native <progress> and semantic optimum/warning/danger <meter>.',
-    payload: {
-      version: '1.0',
-      createSurface: {
-        surfaceId: 'gal-pm',
-        components: [
-          { id: 'root', component: 'Column', children: ['p', 'm'] },
-          { id: 'p', '@catalogId': 'oat.ink:extended', component: 'Progress', label: 'Index rebuild (68%)', value: 68, max: 100 },
-          { id: 'm', '@catalogId': 'oat.ink:extended', component: 'Meter', label: 'Disk pressure', value: 0.72, min: 0, max: 1, low: 0.5, high: 0.85, optimum: 0.2 },
-        ],
-      },
-    },
-  },
+
+  /* ==================== DATA DISPLAY (4) ==================== */
   {
     name: 'Table',
-    group: 'oat',
-    desc: 'Semantic Oat <table> bound directly to a dataModel array path.',
+    category: 'Data Display',
+    catalog: 'oat',
+    htmlTag: '<div class="table"><table>',
+    desc: 'Semantic Oat data table reactively bound to an array path in the surface data model.',
+    props: [
+      { name: 'columns', type: 'Array<{ key: string, label: DynamicString }>', required: true, desc: 'Column headers and row object keys.' },
+      { name: 'rows', type: 'DynamicValue<Record[]>', required: true, desc: 'Bound array of row records.' },
+      { name: 'caption', type: 'DynamicString', required: false, desc: 'Optional accessible table caption.' },
+    ],
     payload: {
       version: '1.0',
       createSurface: {
-        surfaceId: 'gal-table',
+        surfaceId: 'doc-table',
         dataModel: {
-          rows: [
-            { pkg: 'oat-a2ui', gz: '~10 KB', deps: 0 },
-            { pkg: '@knadh/oat', gz: '~8 KB', deps: 0 },
+          services: [
+            { name: 'api-gateway', region: 'ap-south-1', p99: '12ms', status: 'healthy' },
+            { name: 'worker-pool', region: 'ap-south-1', p99: '44ms', status: 'healthy' },
+            { name: 'clickhouse', region: 'eu-central-1', p99: '81ms', status: 'healthy' },
           ],
         },
         components: [
@@ -728,38 +1022,160 @@ export const GALLERY_ITEMS = [
             id: 'root',
             '@catalogId': 'oat.ink:extended',
             component: 'Table',
+            caption: 'Production Services',
             columns: [
-              { key: 'pkg', label: 'Package' },
-              { key: 'gz', label: 'Size (gzip)' },
-              { key: 'deps', label: 'Deps' },
+              { key: 'name', label: 'Service' },
+              { key: 'region', label: 'Region' },
+              { key: 'p99', label: 'p99 Latency' },
+              { key: 'status', label: 'Status' },
             ],
-            rows: { '@path': '/rows' },
+            rows: { '@path': '/services' },
           },
         ],
       },
     },
   },
   {
-    name: 'Grid, Dropdown & Skeleton',
-    group: 'oat',
-    desc: 'Oat 12-col .row/.col-* grid, <ot-dropdown> popover menu, and .skeleton.',
+    name: 'Badge',
+    category: 'Data Display',
+    catalog: 'oat',
+    htmlTag: '<span class="badge">',
+    desc: 'Compact Oat status pill supporting primary, secondary, success, warning, danger, and outline variants.',
+    props: [
+      { name: 'text', type: 'DynamicString', required: true, desc: 'Pill text.' },
+      { name: 'variant', type: 'primary | secondary | success | warning | danger', required: false, desc: 'Semantic color.' },
+      { name: 'outline', type: 'boolean', required: false, desc: 'Bordered transparent variant.' },
+    ],
     payload: {
       version: '1.0',
       createSurface: {
-        surfaceId: 'gal-gds',
+        surfaceId: 'doc-badge',
         components: [
-          { id: 'root', '@catalogId': 'oat.ink:extended', component: 'Grid', spans: [6, 6], children: ['dd', 'sk'] },
+          { id: 'root', component: 'Row', children: ['b1', 'b2', 'b3', 'b4', 'b5'] },
+          { id: 'b1', '@catalogId': 'oat.ink:extended', component: 'Badge', text: 'Default' },
+          { id: 'b2', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'secondary', text: 'Secondary' },
+          { id: 'b3', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'success', text: 'Healthy' },
+          { id: 'b4', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'warning', text: 'Degraded' },
+          { id: 'b5', '@catalogId': 'oat.ink:extended', component: 'Badge', variant: 'danger', text: 'Critical' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Progress',
+    category: 'Data Display',
+    catalog: 'oat',
+    htmlTag: '<progress>',
+    desc: 'Native HTML <progress> bar styled by Oat progress.css (indeterminate when value is omitted).',
+    props: [
+      { name: 'value', type: 'DynamicNumber', required: false, desc: 'Current value; omit for indeterminate.' },
+      { name: 'max', type: 'number', required: false, desc: 'Maximum value (default 100).' },
+      { name: 'label', type: 'DynamicString', required: false, desc: 'Optional descriptive label.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-progress',
+        components: [
+          { id: 'root', '@catalogId': 'oat.ink:extended', component: 'Progress', label: 'Nightly Restic Backup (74%)', value: 74, max: 100 },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Meter',
+    category: 'Data Display',
+    catalog: 'oat',
+    htmlTag: '<meter>',
+    desc: 'Native HTML <meter> automatically shifting green/amber/red via optimum, low, and high thresholds.',
+    props: [
+      { name: 'value', type: 'DynamicNumber', required: true, desc: 'Measured value.' },
+      { name: 'min / max / low / high / optimum', type: 'number', required: false, desc: 'Semantic threshold bounds.' },
+      { name: 'label', type: 'DynamicString', required: false, desc: 'Optional descriptive label.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-meter',
+        components: [
+          { id: 'root', component: 'Column', children: ['m1', 'm2'] },
+          { id: 'm1', '@catalogId': 'oat.ink:extended', component: 'Meter', label: 'CPU Headroom (Optimal — 32%)', value: 0.32, min: 0, max: 1, low: 0.5, high: 0.8, optimum: 0.2 },
+          { id: 'm2', '@catalogId': 'oat.ink:extended', component: 'Meter', label: 'Disk Pressure (Warning — 72%)', value: 0.72, min: 0, max: 1, low: 0.5, high: 0.85, optimum: 0.2 },
+        ],
+      },
+    },
+  },
+
+  /* ==================== FEEDBACK (3) ==================== */
+  {
+    name: 'Alert',
+    category: 'Feedback',
+    catalog: 'oat',
+    htmlTag: '<div role="alert" data-variant>',
+    desc: 'Oat semantic callout banner with left accent bar for info, success, warning, and danger notices.',
+    props: [
+      { name: 'message', type: 'DynamicString', required: true, desc: 'Alert body text.' },
+      { name: 'title', type: 'DynamicString', required: false, desc: 'Optional bold heading.' },
+      { name: 'variant', type: 'info | success | warning | danger', required: false, desc: 'Visual severity.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-alert',
+        components: [
+          { id: 'root', component: 'Column', children: ['a1', 'a2', 'a3'] },
+          { id: 'a1', '@catalogId': 'oat.ink:extended', component: 'Alert', variant: 'success', title: 'Backup complete', message: '4.2 GB synced to S3 in 11s.' },
+          { id: 'a2', '@catalogId': 'oat.ink:extended', component: 'Alert', variant: 'warning', title: 'High memory watermark', message: 'Redis node-02 reached 82% RAM.' },
+          { id: 'a3', '@catalogId': 'oat.ink:extended', component: 'Alert', variant: 'danger', title: 'Deployment paused', message: 'Canary error rate exceeded 2% threshold.' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Accordion',
+    category: 'Feedback',
+    catalog: 'oat',
+    htmlTag: '<details><summary>',
+    desc: 'Zero-JS native HTML <details>/<summary> accordion animated smoothly by Oat accordion.css.',
+    props: [
+      { name: 'items', type: 'Array<{ title: DynamicString, child: ComponentId, open?: boolean }>', required: true, desc: 'Collapsible panels.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-accordion',
+        components: [
           {
-            id: 'dd',
+            id: 'root',
             '@catalogId': 'oat.ink:extended',
-            component: 'Dropdown',
-            label: 'Actions ▾',
+            component: 'Accordion',
             items: [
-              { label: 'Export JSON', action: { event: { name: 'export' } } },
-              { label: 'Purge Cache', action: { event: { name: 'purge' } } },
+              { title: 'Why Light DOM instead of Shadow DOM?', child: 'a1', open: true },
+              { title: 'Does it work without a build step?', child: 'a2' },
             ],
           },
-          { id: 'sk', '@catalogId': 'oat.ink:extended', component: 'Skeleton', lines: 2, height: '14px' },
+          { id: 'a1', component: 'Text', text: 'Oat styles semantic tags globally via CSS `@layer` rules. Light DOM inherits your app theme and `data-theme="dark"` automatically.' },
+          { id: 'a2', component: 'Text', text: 'Yes — load `oat.min.css`, `oat-a2ui.min.css`, and `oat-a2ui.min.js` directly via `<script type="module">`.' },
+        ],
+      },
+    },
+  },
+  {
+    name: 'Skeleton',
+    category: 'Feedback',
+    catalog: 'oat',
+    htmlTag: '<div role="status" class="skeleton">',
+    desc: 'Smooth Oat CSS shimmer placeholder used standalone or automatically for pending streaming slots.',
+    props: [
+      { name: 'lines', type: 'number', required: false, desc: 'Number of stacked shimmer bars (default 1).' },
+      { name: 'width / height', type: 'string', required: false, desc: 'Optional CSS dimensions.' },
+    ],
+    payload: {
+      version: '1.0',
+      createSurface: {
+        surfaceId: 'doc-skeleton',
+        components: [
+          { id: 'root', '@catalogId': 'oat.ink:extended', component: 'Skeleton', lines: 3, height: '16px' },
         ],
       },
     },
