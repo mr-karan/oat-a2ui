@@ -25,6 +25,14 @@
       "types": "./dist/catalogs/oat/index.d.ts",
       "import": "./dist/catalogs/oat/index.js"
     },
+    "./compat/v09": {
+      "types": "./dist/compat/v09.d.ts",
+      "import": "./dist/compat/v09.js"
+    },
+    "./transports": {
+      "types": "./dist/transports/index.d.ts",
+      "import": "./dist/transports/index.js"
+    },
     "./styles.css": "./src/styles/oat-a2ui.css"
   },
   "files": [
@@ -32,8 +40,8 @@
     "src/styles/oat-a2ui.css"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [
@@ -43,5 +51,11 @@
     "generative-ui",
     "web-components",
     "zero-dependency"
-  ]
+  ],
+  "devDependencies": {
+    "@knadh/oat": "^1.1.0",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2"
+  }
 }
