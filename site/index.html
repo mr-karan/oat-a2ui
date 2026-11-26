@@ -50,80 +50,47 @@
     <!-- ==================== VIEW 1: PLAYGROUND ==================== -->
     <section id="view-playground" class="site-view">
       <div class="hero">
-        <p class="hero-eyebrow">
-          <span class="badge">Zero runtime dependencies</span>
-          <span class="badge" data-variant="secondary">Light DOM</span>
-          <span class="badge" data-variant="success">A2UI v1.0 + v0.9 compat</span>
-        </p>
-        <h1>Generative UI for Oat.<br />Zero bloat.</h1>
+        <h1>Watch A2UI render in Oat.</h1>
         <p class="hero-lead text-light">
-          Stream declarative <a href="https://a2ui.org" target="_blank" rel="noopener">A2UI v1.0</a> JSON from any AI agent directly into native, accessible
-          <a href="https://oat.ink" target="_blank" rel="noopener">Oat UI</a> semantic HTML — no React, no virtual DOM, no Shadow DOM styling walls, and automatic dark mode.
+          Declarative JSON from Google’s <a href="https://a2ui.org" target="_blank" rel="noopener">A2UI v1.0</a> protocol,
+          drawn natively with <a href="https://oat.ink" target="_blank" rel="noopener">Oat UI</a>’s semantic HTML — zero runtime dependencies.
         </p>
-        <div class="hstack gap-2 hero-cta">
-          <a href="#start" class="button" data-nav="start">Get started</a>
-          <a href="#components" class="button outline" data-nav="components">Browse 28 components</a>
-          <a href="./catalog.json" target="_blank" rel="noopener" class="button ghost">Inspect catalog.json ↗</a>
+        <div class="try-row">
+          <span class="try-label">Try one</span>
+          <div role="tablist" aria-label="Playground examples" id="scenario-buttons" class="try-chips">
+            <button type="button" role="tab" aria-selected="true" data-scenario="coffee">Order coffee</button>
+            <button type="button" role="tab" aria-selected="false" data-scenario="dinner">Dinner for four</button>
+            <button type="button" role="tab" aria-selected="false" data-scenario="flight">Flight status</button>
+            <button type="button" role="tab" aria-selected="false" data-scenario="shipping">Package tracker</button>
+          </div>
         </div>
-      </div>
-
-      <div class="stats-strip">
-        <article class="card stat-tile">
-          <small class="text-light">All-in Bundle</small>
-          <strong id="bundle-stat">23 KB gz</strong>
-          <small class="text-light">Core + DOM + 28 widgets + DevTools</small>
-        </article>
-        <article class="card stat-tile">
-          <small class="text-light">Runtime Deps</small>
-          <strong>0</strong>
-          <small class="text-light">Pure ES2022 + Web Components</small>
-        </article>
-        <article class="card stat-tile">
-          <small class="text-light">Component Catalogs</small>
-          <strong>18 + 10</strong>
-          <small class="text-light">A2UI Basic + oat.ink:extended</small>
-        </article>
-        <article class="card stat-tile">
-          <small class="text-light">Security Model</small>
-          <strong>Allowlist</strong>
-          <small class="text-light">Zero innerHTML · Zero eval</small>
-        </article>
       </div>
 
       <section class="playground-shell" aria-label="Interactive A2UI Playground">
         <div class="studio-frame">
-          <div class="studio-bar">
-            <div role="tablist" aria-label="Playground scenarios" id="scenario-buttons">
-              <button type="button" role="tab" aria-selected="true" data-scenario="ops">Ops Rollback</button>
-              <button type="button" role="tab" aria-selected="false" data-scenario="flight">Live Patch</button>
-              <button type="button" role="tab" aria-selected="false" data-scenario="stream">Stream Replay</button>
-              <button type="button" role="tab" aria-selected="false" data-scenario="dashboard">Oat Dashboard</button>
-            </div>
-            <div class="studio-actions">
-              <button id="btn-patch-demo" type="button" class="outline studio-btn" hidden>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
-                <span>Patch /flights/0/price</span>
-              </button>
-              <button id="btn-replay-stream" type="button" class="outline studio-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                <span>Replay Stream</span>
-              </button>
-              <button id="btn-toast-demo" type="button" class="outline studio-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                <span>Test oat:toast</span>
-              </button>
-            </div>
-          </div>
-
           <div class="studio-panes">
             <!-- Left: Live Rendered Oat A2UI Surface -->
             <div class="studio-pane studio-preview-pane">
               <header class="studio-pane-head">
                 <div class="hstack gap-2">
                   <span class="live-dot" aria-hidden="true"></span>
-                  <code class="surface-pill" id="active-surface-id">ops-triage</code>
+                  <code class="surface-pill" id="active-surface-id">coffee-order</code>
+                  <span class="badge" data-variant="success" id="stream-badge">live</span>
                 </div>
-                <span class="badge" data-variant="success" id="stream-badge">live</span>
+                <div class="studio-actions">
+                  <button id="btn-patch-demo" type="button" class="outline studio-btn" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+                    <span>Patch gate</span>
+                  </button>
+                  <button id="btn-replay-stream" type="button" class="outline studio-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <span>Replay</span>
+                  </button>
+                  <button id="btn-toast-demo" type="button" class="outline studio-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    <span>Toast</span>
+                  </button>
+                </div>
               </header>
               <div class="studio-canvas">
                 <ot-a2ui-surface id="live-surface"></ot-a2ui-surface>
@@ -134,7 +101,7 @@
             <div class="studio-pane studio-wire-pane">
               <header class="studio-pane-head">
                 <div role="tablist" aria-label="Protocol studio views" id="studio-right-tabs">
-                  <button type="button" role="tab" aria-selected="true" data-studio-tab="editor">Wire JSON</button>
+                  <button type="button" role="tab" aria-selected="true" data-studio-tab="editor">A2UI JSON</button>
                   <button type="button" role="tab" aria-selected="false" data-studio-tab="inspector">
                     Inspector <span class="badge outline" id="studio-action-count">0</span>
                   </button>
@@ -156,27 +123,12 @@
             </div>
           </div>
         </div>
-      </section>
 
-      <section class="why-grid">
-        <article class="card">
-          <h3>Light DOM, Native Oat Styling</h3>
-          <p class="text-light">
-            Renders directly into <code>&lt;article class="card"&gt;</code>, <code>&lt;dialog&gt;</code>, <code>&lt;ot-tabs&gt;</code>, and <code>[role="alert"]</code>. Your existing Oat CSS tokens and <code>data-theme="dark"</code> apply automatically.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Surgical JSON-Pointer Reactivity</h3>
-          <p class="text-light">
-            <code>updateDataModel</code> patches only the bound DOM property or text node — never tearing down mounted inputs, open dialogs, or active tabs mid-interaction.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Bidirectional A2UI v1.0 RPC</h3>
-          <p class="text-light">
-            Supports <code>action</code> events, local &amp; remote <code>callAgentFunction</code> RPC, and <code>callRendererFunction</code> (like popping <code>oat:toast</code> without mutating the tree).
-          </p>
-        </article>
+        <p class="studio-footnote text-light">
+          23 KB gzip all-in · 0 runtime dependencies · 28 Oat components ·
+          <a href="#components" data-nav="components">Browse components</a> ·
+          <a href="#start" data-nav="start">Add to your app</a>
+        </p>
       </section>
     </section>
 

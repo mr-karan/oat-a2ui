@@ -63,56 +63,55 @@ h1, h2, h3, h4 {
 }
 
 .site-main {
-  padding-block: var(--space-8) var(--space-12);
+  padding-block: var(--space-8) var(--space-10);
 }
 
 .hero {
-  max-width: 48rem;
-  margin-block-end: var(--space-8);
-}
-
-.hero-eyebrow {
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-  margin-block-end: var(--space-3);
+  text-align: center;
+  max-width: 44rem;
+  margin-inline: auto;
+  margin-block-end: var(--space-6);
 }
 
 .hero h1 {
   margin-block: 0 var(--space-3);
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
 }
 
 .hero-lead {
   font-size: var(--text-5);
-  max-width: 42rem;
-  margin-block-end: var(--space-5);
+  max-width: 38rem;
+  margin-inline: auto;
+  margin-block: 0 var(--space-5);
 }
 
-.stats-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin-block-end: var(--space-8);
+.try-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
-.stat-tile {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-4);
+.try-label {
+  font-size: var(--text-8);
+  font-weight: var(--font-medium);
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-.stat-tile strong {
-  font-size: var(--text-3);
-  font-family: var(--font-mono);
-  line-height: 1.2;
+.studio-footnote {
+  text-align: center;
+  font-size: var(--text-8);
+  margin-block: var(--space-4) 0;
 }
 
 .playground-shell {
   scroll-margin-top: 5rem;
-  margin-block-end: var(--space-10);
+  margin-block-end: var(--space-6);
 }
 
 .studio-frame {
@@ -591,14 +590,14 @@ h1, h2, h3, h4 {
     padding-block-start: var(--space-6);
   }
   /* Segmented tab bars scroll sideways instead of widening the page. */
-  .studio-bar [role="tablist"],
+  .try-chips,
   .start-tabs {
     display: flex;
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .studio-bar [role="tablist"] [role="tab"],
+  .try-chips [role="tab"],
   .start-tabs [role="tab"] {
     flex-shrink: 0;
   }

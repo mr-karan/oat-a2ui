@@ -65,6 +65,10 @@
     padding-block-end: var(--space-1, 0.25rem);
   }
 
+  .ot-a2ui-list .card {
+    padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  }
+
   /* Media */
   .ot-a2ui-figure {
     margin: 0;

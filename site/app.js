@@ -24,11 +24,11 @@ const editorControls = document.getElementById('editor-controls');
 const panelEditor = document.getElementById('studio-panel-editor');
 const panelInspector = document.getElementById('studio-panel-inspector');
 
-let currentScenario = 'ops';
+let currentScenario = 'coffee';
 // Payload opened from the Components page; Reset restores it instead of a scenario.
 let customPayload = null;
 let streamAbort = null;
-let priceDropped = false;
+let gateChanged = false;
 let activeComponentKey = 'overview';
 let sidebarQuery = '';
 let studioActionTotal = 0;
@@ -135,7 +135,7 @@ function loadScenario(key, { replay = false } = {}) {
   }
   currentScenario = key;
   customPayload = null;
-  priceDropped = false;
+  gateChanged = false;
   const spec = SCENARIOS[key];
   surfaceIdBadge.textContent = spec.surfaceId;
   patchBtn.hidden = key !== 'flight';
@@ -146,7 +146,7 @@ function loadScenario(key, { replay = false } = {}) {
     btn.setAttribute('aria-selected', String(btn.dataset.scenario === key));
   });
 
-  if (replay || key === 'stream') {
+  if (replay || key === 'shipping') {
     void replayMessages(spec.messages);
   } else {
     const host = freshHost();
@@ -251,17 +251,28 @@ document.getElementById('btn-replay-stream').addEventListener('click', () => {
 });
 
 patchBtn.addEventListener('click', () => {
-  priceDropped = !priceDropped;
-  const nextPrice = priceDropped ? 589 : 642;
-  surfaceEl.feed({
-    version: '1.0',
-    updateDataModel: {
-      surfaceId: 'trip-picker',
-      path: '/flights/0/price',
-      value: nextPrice,
+  gateChanged = !gateChanged;
+  const nextGate = gateChanged ? 'G98' : 'G92';
+  const nextStatus = gateChanged ? 'Boarding Now' : 'On Time';
+  surfaceEl.feed([
+    {
+      version: '1.0',
+      updateDataModel: {
+        surfaceId: 'flight-status',
+        path: '/gate',
+        value: nextGate,
+      },
     },
-  });
-  notifyToast(`Patched /flights/0/price -> $${nextPrice} (zero focus loss)`, 'updateDataModel', 'info');
+    {
+      version: '1.0',
+      updateDataModel: {
+        surfaceId: 'flight-status',
+        path: '/status',
+        value: nextStatus,
+      },
+    },
+  ]);
+  notifyToast(`Patched /gate -> ${nextGate} & /status -> ${nextStatus} (zero focus loss)`, 'updateDataModel', 'info');
 });
 
 document.getElementById('btn-toast-demo').addEventListener('click', () => {
@@ -858,6 +869,6 @@ renderTheme();
 
 // Boot!
 renderStartMode('agent');
-loadScenario('ops');
+loadScenario('coffee');
 const initial = parseHash();
 switchView(initial.view, initial.comp);
